@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinHọc12 Pro - Luyện Thi Tốt Nghiệp THPT 2025 - 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        code, pre { font-family: 'Fira Code', monospace; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMode('learn')">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+                        <i class="fa-solid fa-graduation-cap text-base sm:text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-400 dark:to-blue-400 bg-clip-text text-transparent">TinHọc12 Pro</span>
+                            <span class="hidden sm:inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-300/60">GDPT 2018</span>
+                        </div>
+                        <p class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400 font-medium">Luyện thi Tốt nghiệp THPT 2025 - 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Search -->
+            <div class="flex-1 max-w-md relative">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></i>
+                    <input type="text" id="search-input" placeholder="Tìm: DORA, Double NAT, Hallucination, HAVING, Binary Search..." 
+                        class="w-full pl-8 sm:pl-10 pr-8 py-2 text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl outline-none transition-all">
+                    <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-96 overflow-y-auto z-50 divide-y divide-slate-100 dark:divide-slate-800"></div>
+            </div>
+
+            <!-- Navigation Switch & Theme -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="btn-mode-learn" onclick="switchMode('learn')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden md:inline">Lý thuyết Chuyên sâu</span>
+                </button>
+                <button id="btn-mode-exam" onclick="switchMode('exam')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-signature text-amber-500"></i>
+                    <span class="hidden sm:inline">Đề THPT 2025-2026</span>
+                </button>
+                <button id="theme-toggle" class="p-2 sm:p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" title="Đổi giao diện Sáng/Tối">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="max-w-7xl mx-auto flex min-h-[calc(100vh-4rem)] relative">
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-80 h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                    <span class="text-slate-500 dark:text-slate-400">TIẾN ĐỘ CHƯƠNG TRÌNH</span>
+                    <span id="progress-text" class="text-indigo-600 dark:text-indigo-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-4"></nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            
+            <!-- VIEW 1: DEEP THEORY LEARNING -->
+            <div id="learn-view" class="max-w-4xl mx-auto animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="lesson-chapter-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                        Chuyên đề 1
+                    </span>
+                    <span id="lesson-status-badge" class="text-xs font-medium text-slate-400">
+                        <i class="fa-regular fa-circle"></i> Chưa hoàn thành
+                    </span>
+                </div>
+
+                <h1 id="lesson-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-6 leading-tight">
+                    Đang tải bài học...
+                </h1>
+
+                <div id="lesson-body" class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-[15px]"></div>
+
+                <!-- Interactive HTML/CSS Live Playground with Preset Exam Templates -->
+                <div id="playground-container" class="hidden mt-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 font-bold text-sm text-slate-800 dark:text-slate-200">
+                            <i class="fa-solid fa-code text-indigo-600"></i>
+                            <span>Phòng Thực Hành HTML5 & CSS3 (Kèm Mẫu Đề Thi)</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="loadPreset('navbar')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:border-indigo-500">Mẫu Navbar</button>
+                            <button onclick="loadPreset('table')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:border-indigo-500">Mẫu Bảng Gộp Ô</button>
+                            <button onclick="loadPreset('form')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:border-indigo-500">Mẫu Form ĐK</button>
+                            <button onclick="runPlayground()" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
+                                <i class="fa-solid fa-play mr-1"></i> Chạy Code
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+                        <div class="p-3 bg-slate-900 text-slate-100">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5 font-mono">Soạn thảo HTML5 / CSS3</div>
+                            <textarea id="playground-code" rows="15" spellcheck="false" class="w-full bg-transparent font-mono text-xs sm:text-[13px] text-emerald-300 focus:outline-none resize-y leading-relaxed"></textarea>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5 font-mono">Kết quả hiển thị trên Trình duyệt</div>
+                            <iframe id="playground-preview" class="w-full h-80 border border-slate-200 rounded-xl bg-white"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Lesson Navigation -->
+                <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Bài trước
+                    </button>
+
+                    <button id="mark-complete-btn" onclick="toggleCompleteCurrent()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i> Đánh dấu đã hoàn thành
+                    </button>
+
+                    <button id="next-lesson-btn" onclick="navigateLesson(1)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                        Bài tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW 2: THPT 2025-2026 MOCK EXAM (28 QUESTIONS - 50 MINS - ICT/CS TRACKS) -->
+            <div id="exam-view" class="hidden max-w-4xl mx-auto animate-fade-in">
+                
+                <!-- Track Selector Banner -->
+                <div class="mb-6 p-5 rounded-3xl bg-gradient-to-r from-indigo-900 via-slate-900 to-blue-950 text-white border border-indigo-700/50 shadow-lg">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-400 text-slate-950">MA TRẬN BỘ GD&ĐT 2025 - 2026</span>
+                                <span class="text-xs text-indigo-300 font-semibold">28 Câu hỏi • 50 Phút • Thang 10 điểm</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-black mt-1.5">Đề Thi Thử Tốt Nghiệp THPT Môn Tin Học</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">Chọn định hướng phân ban của bạn cho 2 câu hỏi tự chọn ở Phần II (Câu 27 & Câu 28):</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+                            <button id="track-btn-ict" onclick="selectTrack('ICT')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 transition-all text-left">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-globe"></i> <span>Tin học Ứng dụng (ICT)</span></div>
+                                <div class="text-[10px] font-normal text-emerald-100/80 mt-0.5">Thiết kế Web & CSDL quan hệ</div>
+                            </button>
+                            <button id="track-btn-cs" onclick="selectTrack('CS')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-white/20 bg-white/5 text-slate-300 hover:border-sky-400 transition-all text-left">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-terminal"></i> <span>Khoa học Máy tính (CS)</span></div>
+                                <div class="text-[10px] font-normal text-slate-400 mt-0.5">Thuật toán Python & Học máy</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sticky Exam Control Bar -->
+                <div class="sticky top-16 z-20 mb-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+                        Phân ban đang chọn: <span id="current-track-label" class="font-extrabold text-emerald-600 dark:text-emerald-400">Tin học Ứng dụng (ICT)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-amber-600 dark:text-amber-400"></i>
+                            <span id="exam-timer" class="font-mono font-extrabold text-base text-amber-700 dark:text-amber-300">50:00</span>
+                        </div>
+                        <button id="btn-submit-exam-top" onclick="submitExam()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Score Result Card -->
+                <div id="exam-result-card" class="hidden mb-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-indigo-700/50">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/15 pb-6">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-indigo-300 font-bold">KẾT QUẢ CHẤM ĐIỂM CHUẨN BỘ GD&ĐT</span>
+                            <div class="flex items-baseline gap-3 mt-2">
+                                <span id="total-exam-score" class="text-5xl font-black text-emerald-400">0.00</span>
+                                <span class="text-lg text-slate-300 font-semibold">/ 10.0 điểm</span>
+                            </div>
+                            <p id="exam-grade-msg" class="text-sm text-indigo-100 mt-2"></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="btn-filter-wrong" onclick="toggleWrongOnly()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-all">
+                                <i class="fa-solid fa-filter mr-1.5"></i> Chỉ xem câu chưa trọn điểm
+                            </button>
+                            <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> Làm lại đề mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                            <div class="text-xs text-indigo-200 font-bold">PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (24 CÂU)</div>
+                            <div id="score-part1" class="text-2xl font-black mt-1">0.00 / 6.00 đ</div>
+                            <div id="detail-part1" class="text-xs text-slate-300 mt-1">18 câu chung + 6 câu phân ban (0,25đ/câu)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                            <div class="text-xs text-indigo-200 font-bold">PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI (4 CÂU - 16 Ý)</div>
+                            <div id="score-part2" class="text-2xl font-black mt-1">0.00 / 4.00 đ</div>
+                            <div id="detail-part2" class="text-xs text-slate-300 mt-1">Thang BGD: 1 ý=0,1đ | 2 ý=0,25đ | 3 ý=0,5đ | 4 ý=1,0đ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Questions Container -->
+                <div id="exam-container" class="space-y-8"></div>
+
+                <!-- Bottom Submit -->
+                <div id="exam-bottom-submit" class="mt-8 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-info text-indigo-600 mr-1.5"></i> Hãy kiểm tra đủ 24 câu Phần I và cả 4 ý (a, b, c, d) của 4 câu Phần II trước khi nộp bài.
+                    </div>
+                    <button onclick="submitExam()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Nộp Bài & Xem Giải Chi Tiết
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl font-semibold text-sm flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. CHƯƠNG TRÌNH LÝ THUYẾT SIÊU DỄ HIỂU 7 CHUYÊN ĐỀ (CẤU TRÚC 3 BƯỚC + SƠ ĐỒ)
+        // =========================================================================
+        const curriculum = [
+            {
+                id: "ch1",
+                title: "1. Mạng máy tính & Thực tế kết nối",
+                icon: "fa-network-wired",
+                lessons: [
+                    {
+                        id: "l1_1",
+                        title: "Phân biệt LAN, WLAN, MAN, WAN & 5 Thiết bị mạng qua hình ảnh đời thường",
+                        keywords: "lan wlan man wan hub loa phuong switch nguoi dua thu access point router canh sat giao thong modem ont",
+                        content: `
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">I. Phân loại mạng theo phạm vi địa lý (Từ phòng học ra toàn cầu)</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">1. LAN (Mạng cục bộ có dây)</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Giống như hệ thống điện thoại nội bộ trong một gia đình, một phòng máy tính hay một tòa nhà văn phòng.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Đi thi cần nhớ:</strong> Phạm vi hẹp (dưới vài km), nối bằng <strong>cáp mạng Ethernet</strong>, tốc độ cực nhanh (1–10 Gbps), bảo mật cao, do cơ quan/cá nhân tự quản lý.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">2. WLAN (Mạng LAN không dây / Wi-Fi)</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Chính là mạng LAN nhưng thay sợi dây cáp rườm rà bằng <strong>sóng vô tuyến Wi-Fi</strong> để điện thoại, laptop di chuyển tự do.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Đi thi cần nhớ:</strong> Chuẩn <strong>IEEE 802.11</strong>, phủ sóng trong bán kính 30–100m quanh trạm phát, dễ bị yếu đi khi xuyên qua tường bê tông.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">3. MAN (Mạng đô thị)</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Giống hệ thống truyền hình cáp hoặc mạng kết nối toàn bộ các chi nhánh ngân hàng trong cùng một thành phố.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Đi thi cần nhớ:</strong> Phạm vi một khu đô thị hoặc thành phố lớn (vài chục km), nối nhiều mạng LAN lại với nhau.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">4. WAN (Mạng diện rộng)</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Mạng khổng lồ nối liền các tỉnh, quốc gia và châu lục — mà <strong>Internet</strong> chính là mạng WAN lớn nhất hành tinh.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Đi thi cần nhớ:</strong> Dùng cáp quang biển, vệ tinh, hạ tầng viễn thông của nhà mạng (VNPT, Viettel, FPT...).</p>
+                                </div>
+                            </div>
+
+                            <!-- SƠ ĐỒ TRỰC QUAN ĐƯỜNG ĐI GÓI TIN -->
+                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-700 mt-5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3"><i class="fa-solid fa-diagram-project mr-1.5"></i> Sơ đồ trực quan: Hành trình một gói tin đi từ máy bạn ra Internet</div>
+                                <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-center">
+                                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-600 min-w-[110px]">
+                                        <i class="fa-solid fa-laptop text-sky-400 text-lg mb-1"></i><br><strong>Máy tính / ĐT</strong><br><span class="text-[11px] text-slate-400">Tạo dữ liệu</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                                    <div class="p-3 rounded-xl bg-slate-800 border border-emerald-500/60 min-w-[125px]">
+                                        <i class="fa-solid fa-network-wired text-emerald-400 text-lg mb-1"></i><br><strong>Switch / AP</strong><br><span class="text-[11px] text-emerald-300">Nối trong nội bộ</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                                    <div class="p-3 rounded-xl bg-slate-800 border border-blue-500/60 min-w-[130px]">
+                                        <i class="fa-solid fa-route text-blue-400 text-lg mb-1"></i><br><strong>Router</strong><br><span class="text-[11px] text-blue-300">Chỉ đường ra ngoài</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                                    <div class="p-3 rounded-xl bg-slate-800 border border-purple-500/60 min-w-[130px]">
+                                        <i class="fa-solid fa-tower-broadcast text-purple-400 text-lg mb-1"></i><br><strong>Modem (ONT)</strong><br><span class="text-[11px] text-purple-300">Đổi sang tia sáng</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                                    <div class="p-3 rounded-xl bg-indigo-900/70 border border-indigo-400 min-w-[110px]">
+                                        <i class="fa-solid fa-globe text-amber-300 text-lg mb-1"></i><br><strong>Internet</strong><br><span class="text-[11px] text-indigo-200">Mạng toàn cầu</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-6">II. 5 Thiết bị mạng thông dụng (Nhớ ngay qua hình ảnh ví von)</h3>
+                            <div class="space-y-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-amber-600 text-base">1. Hub (Bộ tập trung) — Ví như "Cái loa phường"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Khi một máy gửi tin cho máy B, Hub không biết máy B ngồi ở đâu nên nó "hét to" gửi bản sao dữ liệu ra <strong>TẤT CẢ các cổng</strong>. Ai cũng nghe thấy, đúng người thì nhận, không phải thì bỏ qua.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong> Hub hoạt động ở tầng vật lý, <strong>không đọc được địa chỉ</strong>. Vì phát tràn lan nên nếu 2 máy gửi cùng lúc sẽ xảy ra <strong>đụng độ dữ liệu (Collision)</strong> làm mạng cực chậm và kém bảo mật (ngày nay hầu như không còn dùng).</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-emerald-600 text-base">2. Switch (Bộ chuyển mạch) — Ví như "Người đưa thư thông minh"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Khác với Hub, Switch ghi nhớ chính xác số nhà riêng (<strong>địa chỉ MAC</strong>) của từng máy tính cắm vào từng cổng. Khi máy A gửi thư cho máy B, Switch <strong>chỉ chuyển thẳng tới đúng cổng của máy B</strong>, các máy khác không bị làm phiền.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong> Switch dùng để <strong>kết nối các thiết bị trong cùng một mạng LAN</strong>, lưu <strong>Bảng địa chỉ MAC</strong>, tạo kênh truyền riêng nên <strong>không gây đụng độ gói tin</strong>, tốc độ cao và bảo mật hơn hẳn Hub.</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-sky-600 text-base">3. Access Point - AP (Điểm truy cập không dây) — Ví như "Trạm phát sóng Wi-Fi"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Đóng vai trò như một cái Switch nhưng dùng sóng vô tuyến thay cho dây cắm, giúp điện thoại và laptop hòa nhập vào mạng LAN có sẵn.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong> AP là cầu nối chuyển đổi tín hiệu giữa <strong>mạng có dây (Ethernet) và mạng không dây (Wi-Fi)</strong>.</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-blue-600 text-base">4. Router (Bộ định tuyến) — Ví như "Cảnh sát giao thông ở ngã tư"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Switch chỉ lo việc trong nội bộ một xóm (một mạng LAN), còn khi bạn muốn gửi dữ liệu ra khỏi xóm để tới mạng khác (ra Internet), Router sẽ đứng ở cửa ngõ để <strong>chỉ đường đi ngắn nhất và ít tắc nghẽn nhất</strong>.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong> Router <strong>kết nối các mạng khác nhau</strong> (ví dụ nối LAN với WAN), đọc <strong>địa chỉ IP</strong> và tra <strong>Bảng định tuyến</strong> để dẫn đường. Router gia đình thường kiêm luôn việc cấp IP tự động (DHCP) và chia sẻ 1 đường Internet cho nhiều máy (NAT).</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-purple-600 text-base">5. Modem / Modem quang ONT — Ví như "Người phiên dịch tín hiệu"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Máy tính chỉ hiểu ngôn ngữ số <code>0</code> và <code>1</code>, còn đường dây cáp quang ngoài cột điện lại truyền bằng <strong>tia sáng</strong> (hoặc sóng điện từ). Modem đứng giữa phiên dịch qua lại hai thứ tiếng này.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong> Modem thực hiện <strong>điều chế</strong> (đổi tín hiệu số thành tín hiệu truyền trên đường dây nhà mạng) và <strong>giải điều chế</strong> (đổi ngược lại). Cục mạng cáp quang nhà mạng lắp ở nhà bạn gọi là <strong>ONT</strong> (thường tích hợp cả Modem + Router + Wi-Fi trong 1 hộp).</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "l1_2",
+                        title: "Giao thức mạng: IP, TCP vs UDP, HTTP/HTTPS, DHCP, DNS (Giải thích bằng ví dụ)",
+                        keywords: "ip so nha tcp thu bao dam udp to roi http https o khoa dhcp le tan dns danh ba",
+                        content: `
+                            <p class="italic text-slate-600 dark:text-slate-400">Giao thức mạng (Protocol) hiểu đơn giản là <strong>"bộ quy tắc giao tiếp chung"</strong> để máy tính của các hãng khác nhau (Apple, Windows, Android) có thể hiểu và nói chuyện được với nhau.</p>
+
+                            <div class="space-y-4 mt-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-blue-600 dark:text-blue-400 text-base">1. Giao thức IP — Ví như "Số nhà & Địa chỉ bưu điện"</h4>
+                                    <p class="mt-1.5"><strong>💡 Hiểu nôm na:</strong> Muốn shipper giao hàng tới đúng nhà bạn thì nhà phải có địa chỉ duy nhất. Mỗi thiết bị khi vào mạng cũng được cấp một dãy số định danh gọi là <strong>địa chỉ IP</strong>.</p>
+                                    <p class="mt-1"><strong>⚙️ Đi thi cần nhớ:</strong><br>
+                                    • <strong>IPv4 (32-bit):</strong> Gồm 4 cụm số từ 0–255 cách nhau bởi dấu chấm (ví dụ <code>192.168.1.10</code>), có khoảng 4,3 tỷ địa chỉ nên đã cạn kiệt.<br>
+                                    • <strong>IPv6 (128-bit):</strong> Gồm 8 nhóm ký tự hệ thập lục phân (Hex), cung cấp kho địa chỉ gần như vô tận cho kỷ nguyên IoT.<br>
+                                    • <strong>IP Tĩnh (cố định)</strong> dùng cho máy chủ, máy in dùng chung; <strong>IP Động (tự thay đổi)</strong> dùng cho điện thoại, laptop cá nhân.</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-emerald-600 dark:text-emerald-400 text-base">2. Giao thức TCP vs UDP — "Gửi thư bảo đảm" vs "Ném tờ rơi"</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                        <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                                            <strong class="text-emerald-700 dark:text-emerald-300">TCP (Chắc chắn, không mất dữ liệu)</strong>
+                                            <p class="mt-1"><strong>💡 Ví von:</strong> Như gửi thư bảo đảm — trước khi gửi gọi điện xác nhận (<em>Bắt tay 3 bước</em>), đánh số từng trang thư, trang nào thất lạc thì gửi lại cho đủ mới thôi.<br><strong>⚙️ Dùng cho:</strong> Lướt Web (HTTP), gửi Email, tải tệp tin.</p>
+                                        </div>
+                                        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                                            <strong class="text-amber-700 dark:text-amber-300">UDP (Siêu tốc độ, chấp nhận rơi rớt)</strong>
+                                            <p class="mt-1"><strong>💡 Ví von:</strong> Như phát tờ rơi thật nhanh — cứ gửi liên tục không cần hỏi người nhận có bắt được hết không để đảm bảo kịp thời gian.<br><strong>⚙️ Dùng cho:</strong> Gọi video (Zoom/Meet), Livestream, chơi Game online.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                        <h4 class="font-extrabold text-purple-600 dark:text-purple-400">3. HTTP & HTTPS</h4>
+                                        <p class="mt-1.5"><strong>💡 Ví von:</strong> Ngôn ngữ để trình duyệt xin trang web từ máy chủ. <strong>HTTPS</strong> có thêm chữ <strong>S (Secure - Ổ khóa xanh)</strong> giúp mã hóa dữ liệu, chống kẻ gian đọc trộm mật khẩu và thẻ ngân hàng.</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                        <h4 class="font-extrabold text-amber-600 dark:text-amber-400">4. Giao thức DHCP</h4>
+                                        <p class="mt-1.5"><strong>💡 Ví von:</strong> Như <strong>nhân viên lễ tân khách sạn</strong> tự động phát chìa khóa số phòng (địa chỉ IP) cho khách vừa bước vào để đảm bảo không bao giờ hai người bị cấp trùng một phòng.</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                        <h4 class="font-extrabold text-rose-600 dark:text-rose-400">5. Hệ thống DNS</h4>
+                                        <p class="mt-1.5"><strong>💡 Ví von:</strong> Như <strong>danh bạ điện thoại</strong>. Con người khó nhớ dãy số <code>142.250.199.46</code> nên chỉ cần gõ chữ <code>google.com</code>, DNS sẽ tự động dịch tên chữ sang số IP tương ứng.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "l1_3",
+                        title: "Tình huống thực tế: Kết nối Switch trong công ty & Chia sẻ máy in Giáo viên - Học sinh",
+                        keywords: "double nat cong wan cong lan switching loop wifi 2.4ghz 5ghz kenh 1 6 11 printer offline chia se may in giao vien hoc sinh",
+                        content: `
+                            <h3 class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">Phần A. Sự cố thực tế khi nối mạng có dây & không dây bằng Switch trong công ty nhỏ</h3>
+                            <div class="space-y-3.5 mt-3">
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-rose-600">⚠️ Lỗi 1: Cắm nhầm dây từ Switch vào cổng WAN của cục phát Wi-Fi phụ (Double NAT)</h4>
+                                    <p class="mt-1"><strong>Chuyện gì xảy ra?</strong> Nhân viên dùng Wi-Fi vẫn lướt web được nhưng <strong>không thể in qua máy in mạng</strong> hoặc lấy file từ máy tính cắm dây ở phòng bên cạnh.</p>
+                                    <p class="mt-1 text-emerald-700 dark:text-emerald-400"><strong>Cách sửa chuẩn:</strong> Cắm vào cổng WAN khiến cục Wi-Fi phụ tự lập một "vương quốc riêng" (lớp mạng IP khác) ngăn cách với mạng chính. Phải <strong>tắt DHCP trên cục Wi-Fi phụ</strong> và cắm dây từ Switch vào <strong>cổng LAN</strong> của nó để tất cả chung một nhà.</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-rose-600">⚠️ Lỗi 2: Cắm nhầm 2 đầu của một sợi dây mạng vào 2 lỗ trên cùng một Switch (Switching Loop)</h4>
+                                    <p class="mt-1"><strong>Chuyện gì xảy ra?</strong> Toàn bộ đèn trên Switch nhấp nháy điên cuồng và <strong>toàn mạng công ty bị treo đơ</strong> vì gói tin chạy vòng tròn vô tận không lối thoát (gọi là bão gói tin quảng bá).</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-blue-600">📶 Lựa chọn Wi-Fi 2.4GHz vs 5GHz & Kéo dây cáp dài quá 100m</h4>
+                                    <ul class="mt-1 space-y-1 list-disc list-inside">
+                                        <li><strong>Wi-Fi 2.4GHz:</strong> Xuyên tường tốt, phủ sóng xa nhưng tốc độ chậm, dễ bị nhiễu bởi lò vi sóng/Bluetooth. Khi đặt 3 cục phát gần nhau phải chọn 3 kênh không đè lên nhau là <strong>Kênh 1, Kênh 6 và Kênh 11</strong>.</li>
+                                        <li><strong>Wi-Fi 5GHz:</strong> Tốc độ cực nhanh, ít nhiễu nhưng xuyên tường kém (chỉ tốt khi ngồi cùng phòng với cục phát).</li>
+                                        <li><strong>Giới hạn dây cáp mạng đồng (Cat5e/Cat6):</strong> Tối đa <strong>100 mét</strong>. Nếu kéo xa hơn 100m tín hiệu sẽ yếu và rớt mạng — phải đặt thêm Switch ở giữa hoặc đổi sang <strong>cáp quang</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-6">Phần B. Chia sẻ Máy in & Thư mục bài tập giữa Giáo viên và Học sinh</h3>
+                            
+                            <!-- SƠ ĐỒ PHÒNG MÁY TIN HỌC -->
+                            <div class="p-4 rounded-2xl bg-emerald-950/90 text-white border border-emerald-700 my-3 text-xs sm:text-sm">
+                                <div class="font-extrabold text-emerald-300 mb-2"><i class="fa-solid fa-print mr-1.5"></i> Mô hình chuẩn phòng thực hành Tin học (1 Máy GV + 30 Máy HS):</div>
+                                <div class="flex flex-wrap items-center justify-center gap-3 text-center">
+                                    <div class="p-2.5 rounded-xl bg-slate-900 border border-amber-400">
+                                        <strong>Máy in USB</strong><br><span class="text-[11px] text-amber-300">Cắm trực tiếp vào máy GV</span>
+                                    </div>
+                                    <i class="fa-solid fa-link text-amber-400"></i>
+                                    <div class="p-2.5 rounded-xl bg-slate-900 border border-emerald-400">
+                                        <strong>Máy tính Giáo viên</strong><br><span class="text-[11px] text-emerald-300">Đặt IP Tĩnh (VD: 192.168.1.5)</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrows-left-right text-slate-400"></i>
+                                    <div class="p-2.5 rounded-xl bg-slate-900 border border-sky-400">
+                                        <strong>Switch Phòng Máy</strong><br><span class="text-[11px] text-sky-300">Chung lớp mạng 192.168.1.x</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrows-left-right text-slate-400"></i>
+                                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-500">
+                                        <strong>30 Máy Học sinh</strong><br><span class="text-[11px] text-slate-300">In & nộp bài qua mạng LAN</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                                <table class="w-full text-xs sm:text-sm text-left">
+                                    <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                                        <tr>
+                                            <th class="p-3">Sự cố hay gặp ở lớp học</th>
+                                            <th class="p-3">Tại sao lại bị như vậy? (Dễ hiểu)</th>
+                                            <th class="p-3">Cách khắc phục chuẩn đề thi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Hôm qua in bình thường, hôm nay máy HS báo <em>Printer Offline</em></td>
+                                            <td class="p-3">Máy Giáo viên để <strong>IP động (DHCP)</strong> nên sáng nay bật lên bị Router cấp cho số IP khác, làm máy Học sinh tìm nhầm địa chỉ cũ.</td>
+                                            <td class="p-3 text-emerald-600 dark:text-emerald-400 font-semibold">Cài <strong>IP tĩnh (Static IP)</strong> cố định cho máy Giáo viên (hoặc kết nối bằng Tên máy tính).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Máy HS không tìm thấy máy GV trong mạng LAN</td>
+                                            <td class="p-3">Windows đang để chế độ mạng công cộng (<em>Public Network</em>) nên tường lửa chặn không cho máy lạ nhìn thấy.</td>
+                                            <td class="p-3">Chuyển mạng sang <strong>Private Network</strong> và bật <em>Network Discovery + File and Printer Sharing</em>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">HS bấm vào thư mục GV bị hỏi mật khẩu hoặc xóa nhầm đề thi</td>
+                                            <td class="p-3">Windows mặc định bật khóa mật khẩu chia sẻ; hoặc giáo viên cấp nhầm quyền cho phép sửa/xóa cho học sinh.</td>
+                                            <td class="p-3">Tắt <em>Password protected sharing</em>. Thư mục <code>DeThi</code> chỉ cấp quyền <strong>Read (Chỉ đọc)</strong>; thư mục <code>NopBai</code> mới cấp quyền <strong>Write/Change</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Bấm lệnh in nhưng máy in đứng im, hủy lệnh không được</td>
+                                            <td class="p-3">Bộ phận quản lý hàng đợi in trên Windows (<strong>Print Spooler</strong>) bị kẹt dữ liệu.</td>
+                                            <td class="p-3">Khởi động lại dịch vụ <strong>Print Spooler</strong> trong Services và xóa các lệnh in đang kẹt.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch2",
+                title: "2. Trí tuệ nhân tạo (AI) & Các dạng AI",
+                icon: "fa-brain",
+                lessons: [
+                    {
+                        id: "l2_1",
+                        title: "Hiểu trọn bộ 5 dạng AI qua ví dụ đời thường & Hiện tượng Ảo giác (Hallucination)",
+                        keywords: "ai tao sinh generative hoa si ao giac hallucination thi giac may tinh doi mat nlp doi tai hoc may machine learning he chuyen gia",
+                        content: `
+                            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border-l-4 border-indigo-600">
+                                <strong>4 đặc trưng cốt lõi của Trí tuệ nhân tạo (AI):</strong> Khả năng <strong>Học</strong> (tích lũy tri thức từ dữ liệu), <strong>Suy luận</strong> (tìm giải pháp từ quy tắc), <strong>Nhận thức</strong> (nhìn/nghe hiểu thế giới qua cảm biến) và <strong>Hiểu ngôn ngữ tự nhiên</strong>. Tất cả AI hiện nay đều là <strong>AI Hẹp (ANI)</strong> vì chỉ giỏi từng việc chuyên biệt.
+                            </div>
+
+                            <div class="space-y-4 mt-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 text-xs font-extrabold">1. AI TẠO SINH (Generative AI) — Ví như "Nhà văn, Họa sĩ, Nhạc sĩ"</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Thay vì chỉ phân loại dữ liệu có sẵn, AI Tạo sinh có thể <strong>sáng tạo ra sản phẩm mới tinh</strong> (viết bài văn, lập trình code, vẽ tranh Midjourney, tạo video Sora, sáng tác nhạc) từ câu lệnh mô tả (Prompt) của bạn.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Bản chất hoạt động:</strong> Các mô hình ngôn ngữ lớn (<strong>LLM</strong> như ChatGPT, Gemini) hoạt động bằng cách <em>tính xác suất để đoán xem từ tiếp theo hợp lý nhất là từ gì</em>. Còn AI vẽ ảnh (<strong>Diffusion</strong>) học cách khử nhiễu từ một đám mây hạt lấm tấm để hiện rõ dần thành bức tranh.</p>
+                                    <p class="mt-1.5 text-rose-600 dark:text-rose-400"><strong>⚠️ Bẫy đề thi — Hiện tượng "Ảo giác" (Hallucination):</strong> Vì chỉ đoán từ theo xác suất cho trôi chảy chứ không tra từ điển sự thật, AI Tạo sinh đôi khi <strong>tự tin bịa ra</strong> điều luật, sự kiện lịch sử hoặc nguồn trích dẫn không hề tồn tại!</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 text-xs font-extrabold">2. THỊ GIÁC MÁY TÍNH (Computer Vision) — Ví như "Đôi mắt của máy tính"</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Giúp máy tính "nhìn" và hiểu được nội dung bên trong bức ảnh hoặc camera trực tiếp giống như mắt người.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Ứng dụng hay thi:</strong> Mở khóa điện thoại bằng khuôn mặt (FaceID), camera phạt nguội nhận diện biển số xe, quét chữ từ ảnh chụp giấy tờ thành văn bản (<strong>OCR</strong>), xe tự lái nhìn đèn đỏ và người đi bộ, AI đọc phim X-quang phát hiện khối u.</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-extrabold">3. XỬ LÝ NGÔN NGỮ TỰ NHIÊN (NLP) — Ví như "Đôi tai và cái miệng của máy tính"</span>
+                                    <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Máy tính vốn chỉ hiểu số 0 và 1, NLP giúp máy nghe, đọc hiểu và trò chuyện bằng tiếng Việt, tiếng Anh tự nhiên như người thật.</p>
+                                    <p class="mt-1.5"><strong>⚙️ Ứng dụng hay thi:</strong> Google Dịch, trợ lý ảo Siri/Google Assistant, chuyển giọng nói thành văn bản, tự động lọc thư rác (Spam), phân tích bình luận khách hàng là khen hay chê.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                        <span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-extrabold">4. HỌC MÁY (ML) & HỌC SÂU (DL)</span>
+                                        <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Thay vì lập trình từng luật cứng nhắc, ta cho máy xem hàng triệu ví dụ để tự rút ra kinh nghiệm (Học sâu dùng mạng nơ-ron nhiều lớp mô phỏng não người):</p>
+                                        <ul class="mt-1.5 space-y-1 list-disc list-inside text-xs sm:text-sm">
+                                            <li><strong>Học có giám sát:</strong> Dạy kèm đáp án mẫu (đưa 10.000 ảnh có gắn nhãn sẵn "Chó" và "Mèo" cho máy học).</li>
+                                            <li><strong>Học không giám sát:</strong> Không có đáp án mẫu, máy tự nhìn điểm giống nhau để gom nhóm (phân loại nhóm khách hàng siêu thị).</li>
+                                            <li><strong>Học tăng cường:</strong> Dạy bằng thưởng/phạt như huấn luyện thú cưng (làm đúng cộng điểm, làm sai trừ điểm — dùng dạy AI chơi cờ, robot tự bước đi).</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                        <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-xs font-extrabold">5. HỆ CHUYÊN GIA (Expert Systems)</span>
+                                        <p class="mt-2"><strong>💡 Hiểu nôm na:</strong> Đóng gói kinh nghiệm của các bác sĩ hoặc kỹ sư giỏi vào máy tính dưới dạng hàng nghìn quy tắc <strong>"NẾU ... THÌ ..." (IF - THEN)</strong>.</p>
+                                        <p class="mt-1.5 text-xs sm:text-sm"><strong>⚙️ Cấu tạo 2 phần:</strong> <em>Cơ sở tri thức</em> (chứa các luật chuyên môn) và <em>Động cơ suy diễn</em> (từ triệu chứng người dùng nhập vào, máy suy luận ra bệnh và gợi ý phác đồ điều trị như hệ thống MYCIN).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "l2_2",
+                        title: "Ứng dụng AI trong đời sống & 5 Nguy cơ đạo đức, lừa đảo số cần tránh",
+                        keywords: "ung dung ai y te giao duc deepfake thien lech du lieu ban quyen quyen rieng tu",
+                        content: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-rose-600"><i class="fa-solid fa-heart-pulse mr-1.5"></i> Y tế & Chăm sóc sức khỏe</h4>
+                                    <p class="mt-1">Đọc ảnh X-quang/MRI phát hiện ung thư sớm; đồng hồ thông minh cảnh báo nhịp tim bất thường; rút ngắn thời gian nghiên cứu thuốc mới.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-blue-600"><i class="fa-solid fa-graduation-cap mr-1.5"></i> Giáo dục cá nhân hóa</h4>
+                                    <p class="mt-1">Gia sư ảo giải đáp 24/7; tự động điều chỉnh độ khó bài tập theo trình độ từng học sinh; chấm bài trắc nghiệm và phát âm ngoại ngữ.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-emerald-600"><i class="fa-solid fa-seedling mr-1.5"></i> Nông nghiệp & Giao thông</h4>
+                                    <p class="mt-1">Máy bay không người lái (Drone) soi lá cây phát hiện sâu bệnh; bản đồ Google Maps dự báo tắc đường và gợi ý lộ trình nhanh nhất.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-bold text-amber-600"><i class="fa-solid fa-building-columns mr-1.5"></i> Ngân hàng & Thương mại</h4>
+                                    <p class="mt-1">Xác thực khuôn mặt eKYC khi chuyển tiền; phát hiện giao dịch lừa đảo bất thường; gợi ý sản phẩm đúng sở thích người mua.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 mt-4">
+                                <h4 class="font-extrabold text-rose-800 dark:text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> 5 Rủi ro & Cảnh báo đạo đức khi dùng AI (Hay hỏi trong đề thi)</h4>
+                                <ol class="mt-2 space-y-1.5 list-decimal list-inside">
+                                    <li><strong>Lừa đảo Deepfake:</strong> Kẻ gian dùng AI ghép khuôn mặt và nhái giọng nói người thân gọi video vay tiền khẩn cấp.</li>
+                                    <li><strong>Thiên lệch dữ liệu (Bias):</strong> Nếu dữ liệu dạy AI thiếu công bằng (ví dụ chỉ toàn hồ sơ của nam giới), AI sẽ vô tình phân biệt đối xử với nữ giới khi lọc hồ sơ xin việc.</li>
+                                    <li><strong>Lộ lọt thông tin cá nhân:</strong> Nhập mật khẩu, số CCCD, dữ liệu mật của công ty vào các công cụ AI công cộng có thể làm lộ bí mật.</li>
+                                    <li><strong>Vi phạm bản quyền:</strong> AI tạo sinh học từ tranh vẽ, bài hát của tác giả khác mà chưa xin phép gây tranh chấp sở hữu trí tuệ.</li>
+                                    <li><strong>Lười tư duy, lệ thuộc AI:</strong> Nhờ AI làm hộ toàn bộ bài tập khiến học sinh mất khả năng tự giải quyết vấn đề.</li>
+                                </ol>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch3",
+                title: "3. Đạo đức, Pháp luật & Văn hóa số",
+                icon: "fa-user-shield",
+                lessons: [
+                    {
+                        id: "l3_1",
+                        title: "Ứng xử nhân văn trên mạng, Phòng tránh lừa đảo & Giấy phép Creative Commons",
+                        keywords: "ung xu mang nhan van phishing 2fa creative commons cc by nc nd sa ban quyen",
+                        content: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-2">1. Giao tiếp nhân văn trong thế giới ảo</h4>
+                                    <p class="mb-2"><strong>💡 Vì sao dễ hiểu lầm trên mạng?</strong> Vì nhắn tin không nhìn thấy nét mặt, giọng điệu nên câu đùa dễ bị hiểu thành xúc phạm; cộng thêm tâm lý ẩn danh khiến nhiều người dễ công kích người khác.</p>
+                                    <p><strong>⚙️ Nguyên tắc vàng:</strong> Tôn trọng quyền riêng tư (không đăng ảnh/tin nhắn của bạn khi chưa xin phép); kiểm chứng nguồn tin trước khi chia sẻ; luôn bật <strong>xác thực 2 lớp (2FA)</strong> và không bấm link lạ trúng thưởng/giả danh công an (<strong>Phishing</strong>).</p>
+                                </div>
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-emerald-600 dark:text-emerald-400 mb-2">2. Giấy phép chia sẻ Creative Commons (CC)</h4>
+                                    <p class="text-xs sm:text-sm mb-2">Giúp tác giả cho phép cộng đồng dùng miễn phí tác phẩm (ảnh, nhạc, tài liệu) kèm các điều kiện ký hiệu dễ nhớ:</p>
+                                    <ul class="space-y-1.5 text-xs sm:text-sm">
+                                        <li>• <strong>BY (Ghi công):</strong> Phải ghi rõ tên tác giả gốc.</li>
+                                        <li>• <strong>NC (Phi thương mại):</strong> Chỉ dùng học tập/chia sẻ miễn phí, cấm bán kiếm tiền.</li>
+                                        <li>• <strong>ND (Không phái sinh):</strong> Phải giữ nguyên bản gốc, cấm cắt ghép chỉnh sửa.</li>
+                                        <li>• <strong>SA (Chia sẻ tương tự):</strong> Nếu sửa đổi thì sản phẩm mới cũng phải chia sẻ theo giấy phép giống hệt bản gốc.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch4",
+                title: "4. Thiết kế Web với HTML5 & CSS3",
+                icon: "fa-code",
+                lessons: [
+                    {
+                        id: "l4_1",
+                        title: "Cấu trúc HTML5, Thẻ nội dung, Liên kết, Thanh điều hướng & Biểu mẫu (Form)",
+                        keywords: "html5 the html lien ket a href thanh dieu huong nav bieu mau form input radio checkbox colspan rowspan",
+                        hasPlayground: true,
+                        defaultCode: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; padding: 14px; }
+    nav ul { list-style: none; display: flex; gap: 10px; background: #1e293b; padding: 10px; border-radius: 8px; }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #64748b; padding: 6px; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- Thanh điều hướng -->
+  <nav>
+    <ul>
+      <li><a href="#gioithieu">Giới thiệu</a></li>
+      <li><a href="https://moet.gov.vn" target="_blank">Bộ GD&ĐT (Tab mới)</a></li>
+    </ul>
+  </nav>
+
+  <!-- Bảng gộp ô -->
+  <table>
+    <tr><th rowspan="2">STT</th><th colspan="2">Thí sinh</th></tr>
+    <tr><th>Họ tên</th><th>Phân ban</th></tr>
+    <tr><td>1</td><td>Trần Minh Anh</td><td>ICT</td></tr>
+  </table>
+</body>
+</html>`,
+                        content: `
+                            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border-l-4 border-indigo-600">
+                                <strong>💡 Hiểu nôm na HTML vs CSS:</strong> Nếu coi một trang web là ngôi nhà, thì <strong>HTML</strong> là bộ khung gạch (cột, tường, cửa sổ, nội dung chữ/ảnh), còn <strong>CSS</strong> là lớp sơn tường, đèn trang trí và cách sắp xếp đồ đạc cho đẹp mắt.
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-4">Bảng tra cứu Thẻ HTML & Thuộc tính trọng tâm đề THPT</h3>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                                <table class="w-full text-xs sm:text-sm text-left">
+                                    <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                                        <tr>
+                                            <th class="p-3">Nhóm chức năng</th>
+                                            <th class="p-3">Thẻ & Cú pháp chuẩn</th>
+                                            <th class="p-3">Giải thích dễ hiểu & Bẫy đề thi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                                        <tr>
+                                            <td class="p-3 font-bold">Văn bản & Danh sách</td>
+                                            <td class="p-3 font-mono text-indigo-600">&lt;h1&gt;..&lt;h6&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td>
+                                            <td class="p-3"><code>&lt;h1&gt;</code> là tiêu đề to nhất, <code>&lt;h6&gt;</code> nhỏ nhất. <code>&lt;ul&gt;</code> tạo danh sách dấu chấm tròn; <code>&lt;ol&gt;</code> tạo danh sách đánh số 1, 2, 3.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold">Liên kết & Thanh điều hướng</td>
+                                            <td class="p-3 font-mono text-indigo-600">&lt;nav&gt;, &lt;a href="..." target="_blank"&gt;</td>
+                                            <td class="p-3"><code>href</code> chứa địa chỉ trang đích. Thêm <code>target="_blank"</code> để mở sang <strong>tab mới</strong>. Nhảy tới mục có <code>id="lienhe"</code> trên cùng trang thì viết <code>href="#lienhe"</code>. Thanh điều hướng thường bọc <code>&lt;ul&gt;&lt;li&gt;&lt;a&gt;</code> bên trong thẻ <code>&lt;nav&gt;</code>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold">Hình ảnh & Video</td>
+                                            <td class="p-3 font-mono text-indigo-600">&lt;img src="anh.jpg" alt="Mô tả"&gt;</td>
+                                            <td class="p-3"><code>&lt;img&gt;</code> là <strong>thẻ đơn</strong> (không có <code>&lt;/img&gt;</code>). Thuộc tính <code>alt</code> hiện chữ thay thế khi ảnh bị lỗi đường dẫn.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold">Bảng biểu & Gộp ô</td>
+                                            <td class="p-3 font-mono text-indigo-600">&lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;</td>
+                                            <td class="p-3"><code>&lt;tr&gt;</code> là hàng ngang, <code>&lt;th&gt;</code> là ô tiêu đề (chữ đậm), <code>&lt;td&gt;</code> là ô dữ liệu. <strong><code>colspan="2"</code></strong> gộp 2 cột ngang; <strong><code>rowspan="2"</code></strong> gộp 2 hàng dọc.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold">Biểu mẫu (Form)</td>
+                                            <td class="p-3 font-mono text-indigo-600">&lt;form&gt;, &lt;label&gt;, &lt;input&gt;, &lt;select&gt;, &lt;textarea&gt;</td>
+                                            <td class="p-3">Các nút chọn tròn <code>type="radio"</code> bắt buộc phải đặt <strong>trùng thuộc tính <code>name</code></strong> thì mới chỉ chọn được 1 đáp án. Thuộc tính <code>required</code> bắt buộc người dùng phải nhập mới cho gửi.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "l4_2",
+                        title: "CSS3 Dễ Hiểu: Mô hình hộp (Box Model), Độ ưu tiên & Bố cục Flexbox",
+                        keywords: "css3 box model khung tranh content padding border margin do uu tien specificity display flex",
+                        hasPlayground: true,
+                        defaultCode: `<style>
+  .khung-tranh {
+    box-sizing: border-box;
+    width: 280px;
+    background-color: #e0e7ff;
+    padding: 20px;             /* Lớp bìa bo quanh ảnh */
+    border: 6px solid #4f46e5; /* Khung gỗ bên ngoài */
+    margin: 16px;              /* Khoảng cách treo cách bức tranh khác */
+    border-radius: 12px;
+    font-family: sans-serif;
+  }
+</style>
+
+<div class="khung-tranh">
+  <strong>Ví dụ Khung tranh (CSS Box Model):</strong><br>
+  Chữ này là <em>Content</em>, khoảng trống xanh nhạt xung quanh là <em>Padding</em>, viền tím đậm là <em>Border</em>, khoảng cách bên ngoài viền là <em>Margin</em>!
+</div>`,
+                        content: `
+                            <!-- SƠ ĐỒ TRỰC QUAN CSS BOX MODEL -->
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <h4 class="font-extrabold text-emerald-600 dark:text-emerald-400 text-base mb-3">1. Mô hình hộp CSS (Box Model) — Ví như "Treo một bức tranh lên tường"</h4>
+                                <div class="p-4 rounded-2xl border-2 border-dashed border-amber-500 bg-amber-50/50 dark:bg-amber-950/20 text-center text-xs sm:text-sm">
+                                    <div class="font-bold text-amber-700 dark:text-amber-300 mb-2">MARGIN (Lề ngoài — Khoảng cách từ khung tranh này tới bức tranh bên cạnh)</div>
+                                    <div class="p-4 rounded-xl border-4 border-indigo-600 bg-indigo-100/70 dark:bg-indigo-900/40">
+                                        <div class="font-bold text-indigo-800 dark:text-indigo-200 mb-2">BORDER (Đường viền — Chính là cái khung gỗ bao quanh tranh)</div>
+                                        <div class="p-4 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-400">
+                                            <div class="font-bold text-emerald-800 dark:text-emerald-200 mb-2">PADDING (Đệm trong — Lớp bìa trắng lót giữa khung gỗ và tấm ảnh)</div>
+                                            <div class="p-3 rounded-md bg-white dark:bg-slate-900 font-extrabold text-slate-900 dark:text-white shadow-xs">
+                                                CONTENT (Nội dung — Tấm ảnh / Chữ bên trong)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-xs sm:text-sm"><strong>⚠️ Mẹo tính kích thước đi thi:</strong> Mặc định (<code>content-box</code>), chiều rộng chiếm chỗ trên màn hình = <code>width + padding trái/phải + border trái/phải</code>. Nếu thêm <code>box-sizing: border-box;</code> thì chiều rộng tổng luôn giữ đúng bằng số <code>width</code> đã khai báo.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-indigo-600 dark:text-indigo-400">2. Ai thắng khi viết trùng lệnh CSS? (Độ ưu tiên)</h4>
+                                    <p class="mt-1.5">Quy tắc nào chỉ đích danh cụ thể hơn sẽ thắng theo thứ tự từ mạnh nhất đến yếu nhất:</p>
+                                    <div class="mt-2 p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs">
+                                        !important &gt; Viết trực tiếp style="..." &gt; #id (100đ) &gt; .class (10đ) &gt; Tên thẻ p (1đ)
+                                    </div>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-blue-600 dark:text-blue-400">3. Sắp xếp hàng ngang bằng Flexbox</h4>
+                                    <p class="mt-1.5">Đặt <code>display: flex;</code> cho thẻ cha giúp xếp các thẻ con thành hàng ngang cực dễ (ví dụ làm thanh menu):</p>
+                                    <ul class="mt-1 space-y-1 list-disc list-inside text-xs sm:text-sm">
+                                        <li><code>justify-content: space-between;</code> dàn đều khoảng cách các mục theo chiều ngang.</li>
+                                        <li><code>align-items: center;</code> căn giữa các mục theo chiều dọc.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch5",
+                title: "5. Cơ sở dữ liệu & SQL Dễ Hiểu",
+                icon: "fa-database",
+                lessons: [
+                    {
+                        id: "l5_1",
+                        title: "Khóa chính (CCCD), Khóa ngoại (Sợi dây nối bảng) & Các ràng buộc dữ liệu",
+                        keywords: "khoa chinh primary key cccd khoa ngoai foreign key rang buoc unique check not null default",
+                        content: `
+                            <p><strong>💡 Hiểu nôm na CSDL quan hệ:</strong> Hãy tưởng tượng mỗi <strong>Bảng (Table)</strong> giống như một trang tính Excel; mỗi <strong>Cột (Trường/Field)</strong> là một thuộc tính (Họ tên, Ngày sinh); mỗi <strong>Hàng (Bản ghi/Record)</strong> là thông tin của một học sinh.</p>
+
+                            <!-- SƠ ĐỒ QUAN HỆ KHÓA CHÍNH - KHÓA NGOẠI -->
+                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-700 my-4">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3"><i class="fa-solid fa-key mr-1.5"></i> Minh họa trực quan: Khóa chính & Khóa ngoại nối 2 bảng</div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                                    <div class="p-3.5 rounded-xl bg-slate-800 border border-amber-400">
+                                        <div class="font-bold text-amber-300 mb-1.5">Bảng Cha: LOP</div>
+                                        <div class="p-2 rounded bg-slate-950">
+                                            <span class="text-amber-400 font-bold underline">MaLop (PK - Khóa chính)</span> | TenLop<br>
+                                            <span class="text-emerald-300">'12A1'</span> | Lớp 12A1<br>
+                                            <span class="text-emerald-300">'12A2'</span> | Lớp 12A2
+                                        </div>
+                                        <p class="font-sans text-[11px] text-slate-300 mt-1.5">Mã lớp là duy nhất, không trùng, không được trống.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-slate-800 border border-sky-400">
+                                        <div class="font-bold text-sky-300 mb-1.5">Bảng Con: HOCSINH</div>
+                                        <div class="p-2 rounded bg-slate-950">
+                                            <span class="text-amber-400 font-bold underline">MaHS (PK)</span> | HoTen | <span class="text-sky-400 font-bold">MaLop (FK - Khóa ngoại)</span><br>
+                                            'HS01' | An | <span class="text-emerald-300">'12A1'</span> ➔ Trỏ về bảng LOP<br>
+                                            'HS02' | Bình | <span class="text-emerald-300">'12A1'</span> ➔ Trùng nhau thoải mái!
+                                        </div>
+                                        <p class="font-sans text-[11px] text-slate-300 mt-1.5">Khóa ngoại được lặp lại, nhưng không được nhập '12A9' (chưa có ở bảng LOP).</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-amber-600">1. Khóa chính (PRIMARY KEY) — Như "Số CCCD"</h4>
+                                    <p class="mt-1.5">Dùng để nhận diện duy nhất mỗi dòng trong bảng. Bắt buộc 2 điều kiện: <strong>Không trùng lặp</strong> và <strong>Không được để trống (NOT NULL)</strong>. Nếu 1 cột chưa đủ phân biệt (ví dụ bảng Điểm thi có nhiều sinh viên thi nhiều môn), ta ghép 2 cột <code>(MaSV, MaMon)</code> làm <strong>Khóa chính ghép</strong>.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-sky-600">2. Khóa ngoại (FOREIGN KEY) — Như "Sợi dây liên kết"</h4>
+                                    <p class="mt-1.5">Là cột ở bảng Con tham chiếu tới Khóa chính của bảng Cha. Khóa ngoại <strong>được phép lặp lại</strong> (nhiều học sinh học chung 1 lớp), nhưng giá trị nhập vào phải khớp với một mã đã có sẵn ở bảng Cha.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mt-4">
+                                <h4 class="font-extrabold text-emerald-600">3. Các ràng buộc bảo vệ dữ liệu sạch (Constraints)</h4>
+                                <p class="mt-1.5">• <code>NOT NULL</code>: Bắt buộc nhập, cấm bỏ trống.<br>
+                                • <code>UNIQUE</code>: Cấm nhập trùng (ví dụ số điện thoại khách hàng không được trùng nhau).<br>
+                                • <code>CHECK (Diem >= 0 AND Diem <= 10)</code>: Kiểm tra điều kiện hợp lệ trước khi lưu.<br>
+                                • <code>DEFAULT 'Chưa xét'</code>: Tự điền giá trị mặc định nếu người dùng không nhập.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "l5_2",
+                        title: "7 Lỗi kinh điển khi viết câu lệnh SQL (Bẫy chắc chắn gặp trong đề THPT)",
+                        keywords: "7 loi sql is null having where group by tich de cac khoa ngoai thu tu thuc thi",
+                        content: `
+                            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 text-xs sm:text-sm">
+                                <strong>Mẹo nhớ thứ tự máy tính chạy câu lệnh SQL:</strong><br>
+                                <code class="font-bold text-amber-900 dark:text-amber-300">1. FROM (Lấy bảng) ➔ 2. WHERE (Lọc từng dòng) ➔ 3. GROUP BY (Gom nhóm) ➔ 4. HAVING (Lọc từng nhóm) ➔ 5. SELECT (Chọn cột) ➔ 6. ORDER BY (Sắp xếp)</code>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 mt-4">
+                                <table class="w-full text-xs sm:text-sm text-left">
+                                    <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                                        <tr>
+                                            <th class="p-3 w-14">Lỗi</th>
+                                            <th class="p-3">Cách viết SAI (Bẫy đề thi)</th>
+                                            <th class="p-3">Giải thích dễ hiểu & Cách viết ĐÚNG</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 1</td>
+                                            <td class="p-3 font-mono text-rose-600">WHERE Diem = NULL</td>
+                                            <td class="p-3"><code>NULL</code> nghĩa là "chưa biết/trống trơn", không phải con số nên không dùng dấu <code>=</code> được. Phải viết: <strong><code>WHERE Diem IS NULL</code></strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 2</td>
+                                            <td class="p-3 font-mono text-rose-600">WHERE COUNT(MaHS) &gt; 30 GROUP BY MaLop</td>
+                                            <td class="p-3"><code>WHERE</code> chỉ lọc từng học sinh lẻ, chưa gom nhóm nên không hiểu <code>COUNT</code> là gì. Muốn lọc kết quả sau khi đếm/tính tổng nhóm phải dùng <strong><code>HAVING COUNT(MaHS) &gt; 30</code></strong> đặt sau <code>GROUP BY</code>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 3</td>
+                                            <td class="p-3 font-mono text-rose-600">SELECT MaLop, HoTen, AVG(Diem) FROM HS GROUP BY MaLop</td>
+                                            <td class="p-3">Đã gom nhóm theo <code>MaLop</code> thì mỗi lớp chỉ có 1 dòng kết quả, không thể nhét 40 cái <code>HoTen</code> vào 1 dòng được → Báo lỗi cú pháp!</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 4</td>
+                                            <td class="p-3 font-mono text-rose-600">DELETE FROM Lop WHERE MaLop = '12A1';</td>
+                                            <td class="p-3">Nếu trong bảng Học sinh vẫn còn học sinh đang học lớp <code>12A1</code> thì SQL sẽ <strong>từ chối xóa</strong> để tránh học sinh bị "mồ côi" lớp (vi phạm khóa ngoại).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 5</td>
+                                            <td class="p-3 font-mono text-rose-600">SELECT HoTen, TenLop FROM HocSinh, Lop;</td>
+                                            <td class="p-3">Lấy dữ liệu từ 2 bảng nhưng quên điều kiện nối <code>WHERE HocSinh.MaLop = Lop.MaLop</code> làm máy nhân chéo mọi học sinh với mọi lớp (Tích Đề-các).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 6</td>
+                                            <td class="p-3 font-mono text-rose-600">WHERE MaLop = 12A1</td>
+                                            <td class="p-3">Giá trị chữ hoặc ngày tháng bắt buộc phải kẹp trong cặp dấu nháy đơn: <strong><code>WHERE MaLop = '12A1'</code></strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-rose-600">Lỗi 7</td>
+                                            <td class="p-3 font-mono text-rose-600">UPDATE HocSinh SET Diem = 10;</td>
+                                            <td class="p-3">Quên mất điều kiện <code>WHERE MaHS = '...'</code> sẽ biến điểm của <strong>toàn bộ học sinh cả trường</strong> thành 10 điểm!</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch6",
+                title: "6. Hướng nghiệp Ngành Công nghệ thông tin",
+                icon: "fa-briefcase",
+                lessons: [
+                    {
+                        id: "l6_1",
+                        title: "Hiểu rõ 9 nghề hot ngành CNTT qua quy trình làm ra một ứng dụng thực tế",
+                        keywords: "huong nghiep cntt ba ui ux frontend backend tester devops cybersecurity ai data scientist dba",
+                        content: `
+                            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 mb-5">
+                                <h4 class="font-extrabold text-indigo-800 dark:text-indigo-300 mb-2"><i class="fa-solid fa-diagram-next mr-1.5"></i> 💡 Dây chuyền sản xuất một App đặt đồ ăn (Nhìn là thuộc ngay vai trò từng nghề):</h4>
+                                <p class="text-xs sm:text-sm leading-relaxed">
+                                    1️⃣ <strong>BA (Phân tích nghiệp vụ)</strong> đi hỏi chủ quán xem app cần tính năng gì ➔
+                                    2️⃣ <strong>UI/UX Designer</strong> vẽ bản thiết kế giao diện nút bấm cho đẹp và dễ dùng ➔
+                                    3️⃣ <strong>Lập trình viên (Frontend & Backend)</strong> viết code biến bản vẽ thành ứng dụng chạy thật ➔
+                                    4️⃣ <strong>Tester (Kiểm thử)</strong> dùng thử đủ kiểu để tìm lỗi (bug) bắt lập trình viên sửa ➔
+                                    5️⃣ <strong>System Admin / DevOps & An ninh mạng</strong> đưa app lên máy chủ đám mây và canh gác chống hacker tấn công!
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-extrabold">Nhóm 1: Quản trị, Hạ tầng & Bảo mật</span>
+                                    <ul class="mt-3 space-y-2.5">
+                                        <li>• <strong>Quản trị mạng (Network Admin):</strong> Thiết kế sơ đồ mạng công ty, cấu hình Switch, Router, Wi-Fi để đường truyền luôn thông suốt.</li>
+                                        <li>• <strong>Quản trị hệ thống & Cloud (System Admin / DevOps):</strong> Vận hành máy chủ, dịch vụ điện toán đám mây để website/ứng dụng hoạt động 24/7 không bị sập.</li>
+                                        <li>• <strong>Chuyên gia An ninh mạng (Cybersecurity):</strong> Đóng vai "vệ sĩ số" — rà soát lỗ hổng bảo mật, cài đặt tường lửa và chống hacker đánh cắp dữ liệu.</li>
+                                        <li>• <strong>Quản trị Cơ sở dữ liệu (DBA):</strong> Thiết kế kho lưu trữ dữ liệu tối ưu, phân quyền truy cập và sao lưu dữ liệu phòng sự cố.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 text-xs font-extrabold">Nhóm 2: Phát triển Phần mềm, AI & Dữ liệu</span>
+                                    <ul class="mt-3 space-y-2.5">
+                                        <li>• <strong>Lập trình viên (Software Developer):</strong> Gồm <em>Frontend</em> (làm giao diện người dùng nhìn thấy), <em>Backend</em> (xử lý logic ngầm & CSDL), <em>Fullstack</em> (làm cả hai) và <em>Mobile</em> (App điện thoại).</li>
+                                        <li>• <strong>Kỹ sư AI & Khoa học Dữ liệu (AI / Data Scientist):</strong> Dạy mô hình trí tuệ nhân tạo và phân tích dữ liệu lớn để dự báo xu hướng kinh doanh.</li>
+                                        <li>• <strong>Chuyên viên Phân tích nghiệp vụ (BA):</strong> Cầu nối giữa khách hàng không rành kỹ thuật và đội ngũ lập trình viên.</li>
+                                        <li>• <strong>Thiết kế UI/UX & Kiểm thử phần mềm (Tester):</strong> UI/UX tối ưu trải nghiệm người dùng; Tester tìm lỗi đảm bảo chất lượng trước khi ra mắt.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "ch7",
+                title: "7. Bổ trợ Phân ban CS & Giải thuật thi THPT",
+                icon: "fa-terminal",
+                lessons: [
+                    {
+                        id: "l7_1",
+                        title: "Thuật toán Tìm kiếm & Sắp xếp (Minh họa từng bước chạy bằng ví dụ thực tế)",
+                        keywords: "tim kiem tuan tu nhi phan binary search sap xep chon noi bot chen selection bubble insertion big o",
+                        content: `
+                            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border-l-4 border-indigo-600">
+                                <strong>💡 Độ phức tạp thời gian (Big-O) hiểu nôm na:</strong> Là thước đo xem khi dữ liệu tăng lên gấp nhiều lần thì thuật toán chạy chậm đi nhanh cỡ nào. Tốc độ từ nhanh nhất đến chậm dần: <strong><code>O(1)</code> &gt; <code>O(log n)</code> &gt; <code>O(n)</code> &gt; <code>O(n²)</code></strong>.
+                            </div>
+
+                            <div class="space-y-4 mt-4">
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-emerald-600 text-base">1. Tìm kiếm tuần tự vs Tìm kiếm nhị phân (Binary Search)</h4>
+                                    <p class="mt-1.5">• <strong>Tìm kiếm tuần tự — <code>O(n)</code>:</strong> Giống như tìm một cái tên trong danh sách lộn xộn bằng cách dò từ dòng đầu tiên đến dòng cuối cùng. Không cần sắp xếp trước nhưng dữ liệu lớn thì tìm rất lâu.</p>
+                                    <p class="mt-1.5">• <strong>Tìm kiếm nhị phân — <code>O(log₂ n)</code>:</strong> Giống như tìm từ vựng trong <strong>quyển từ điển tiếng Anh đã xếp theo bảng chữ cái</strong> — bạn mở đôi quyển sách ở giữa, nếu từ cần tìm đứng sau thì vứt bỏ hẳn nửa đầu, cứ chia đôi liên tục. Với 1.000 trang sách chỉ mất tối đa <strong>10 lần lật</strong>! (⚠️ <em>Điều kiện bắt buộc:</em> Danh sách phải được sắp xếp sẵn).</p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <h4 class="font-extrabold text-purple-600 text-base">2. Ba thuật toán Sắp xếp kinh điển — đều có độ phức tạp <code>O(n²)</code></h4>
+                                    <ul class="mt-2 space-y-2 list-disc list-inside">
+                                        <li><strong>Sắp xếp chọn (Selection Sort):</strong> Quét cả dãy tìm số nhỏ nhất đưa về vị trí đầu tiên; tiếp tục tìm số nhỏ nhì đưa về vị trí thứ hai...</li>
+                                        <li><strong>Sắp xếp nổi bọt (Bubble Sort):</strong> So sánh từng cặp đứng cạnh nhau, số lớn hơn thì đổi chỗ đẩy dần về cuối dãy giống như bong bóng nước nổi lên mặt hồ.</li>
+                                        <li><strong>Sắp xếp chèn (Insertion Sort):</strong> Giống hệt cách bạn <strong>xếp bài Tiến lên trên tay</strong> — rút từng quân bài mới và chèn vào đúng vị trí trong xấp bài đã xếp gọn bên tay trái.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed mt-4">
+                                <div class="text-amber-300 font-bold mb-2"># Code Python Tìm kiếm nhị phân (Hay xuất hiện ở Câu 27 phân ban CS):</div>
+                                <pre class="text-emerald-300">def binary_search(A, K):
+    left = 0
+    right = len(A) - 1
+    while left <= right:          # Bẫy đề thi: Bắt buộc có dấu "=" (left <= right)
+        mid = (left + right) // 2
+        if A[mid] == K:
+            return mid            # Tìm thấy tại vị trí mid
+        elif A[mid] < K:
+            left = mid + 1        # Bỏ nửa bên trái, tìm nửa bên phải
+        else:
+            right = mid - 1       # Bỏ nửa bên phải, tìm nửa bên trái
+    return -1                     # Không tìm thấy</pre>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. NGÂN HÀNG ĐỀ THI THỬ TỐT NGHIỆP THPT 2025 - 2026 (CHUẨN MA TRẬN BỘ GD&ĐT)
+        //    - PHẦN I: 18 câu chung + 6 câu riêng theo phân ban (ICT hoặc CS) = 24 câu (6,0 điểm)
+        //    - PHẦN II: 2 câu chung (Câu 25-26) + 2 câu riêng phân ban (Câu 27-28) = 4 câu (4,0 điểm)
+        // =========================================================================
+        const examBank = {
+            // 18 CÂU CHUNG PHẦN I (CÂU 1 ĐẾN CÂU 18)
+            part1Common: [
+                {
+                    q: "Trong mạng cục bộ (LAN), thiết bị nào được ví như 'người đưa thư thông minh' vì biết ghi nhớ địa chỉ MAC gắn với từng cổng để chuyển dữ liệu tới đúng máy nhận mà không gây đụng độ gói tin?",
+                    options: ["Hub (Bộ tập trung)", "Switch (Bộ chuyển mạch)", "Modem quang", "Cáp xoắn đôi"],
+                    ans: 1,
+                    exp: "Switch ghi nhớ địa chỉ MAC của từng thiết bị cắm vào từng cổng nên chỉ chuyển khung dữ liệu tới đúng cổng máy nhận, khắc phục hoàn toàn nhược điểm phát tràn lan của Hub."
+                },
+                {
+                    q: "Để kết nối mạng nội bộ (LAN) của một văn phòng với đường truyền Internet đi ra từ Modem quang của nhà mạng, kỹ thuật viên cần cắm dây mạng vào cổng nào trên Router?",
+                    options: ["Cổng LAN 1", "Cổng WAN", "Cổng USB", "Cổng VGA"],
+                    ans: 1,
+                    exp: "Cổng WAN trên Router dùng để kết nối ra mạng diện rộng bên ngoài (Internet) từ Modem của nhà cung cấp dịch vụ."
+                },
+                {
+                    q: "Giao thức mạng nào đóng vai trò như 'nhân viên lễ tân khách sạn', tự động cấp phát địa chỉ IP cho điện thoại và laptop mới kết nối vào Wi-Fi để tránh bị cấp trùng địa chỉ?",
+                    options: ["DNS", "DHCP", "HTTP", "SMTP"],
+                    ans: 1,
+                    exp: "DHCP (Dynamic Host Configuration Protocol) tự động cấp phát IP động, Subnet Mask, Default Gateway và DNS cho các thiết bị trong mạng."
+                },
+                {
+                    q: "Khi lắp đặt 3 trạm phát sóng Wi-Fi (Access Point) trên băng tần 2.4GHz trong cùng một tầng văn phòng, nên chọn bộ 3 kênh (Channel) nào để tránh nhiễu sóng chồng lấn lên nhau?",
+                    options: ["Kênh 1, Kênh 2, Kênh 3", "Kênh 1, Kênh 6, Kênh 11", "Kênh 4, Kênh 5, Kênh 6", "Cả 3 trạm cùng đặt Kênh 1"],
+                    ans: 1,
+                    exp: "Băng tần 2.4GHz chỉ có 3 kênh hoàn toàn không chồng lấn tần số là Kênh 1, Kênh 6 và Kênh 11."
+                },
+                {
+                    q: "Vì sao các ứng dụng gọi video trực tuyến (Zoom, Google Meet) thường ưu tiên dùng giao thức UDP thay vì TCP?",
+                    options: ["UDP mã hóa video đẹp hơn TCP", "UDP truyền dữ liệu cực nhanh, không mất thời gian chờ bắt tay xác nhận lại các gói bị trễ nên hình ảnh không bị giật trễ", "UDP chỉ chạy được trên cáp quang", "UDP tự động dịch ngôn ngữ"],
+                    ans: 1,
+                    exp: "UDP ưu tiên tốc độ thời gian thực (độ trễ thấp), chấp nhận rơi rớt vài khung hình nhỏ thay vì bắt dừng video để chờ gửi lại gói tin như TCP."
+                },
+                {
+                    q: "Trong phòng thực hành Tin học, máy tính giáo viên chia sẻ máy in cắm qua cáp USB cho 30 máy học sinh. Sáng hôm sau bật lại phòng máy, tất cả máy học sinh đều báo 'Printer Offline' dù máy giáo viên và máy in vẫn bật. Nguyên nhân phổ biến nhất là gì?",
+                    options: ["Máy giáo viên dùng IP động (DHCP) nên hôm sau bị đổi sang số IP mới khác với đường dẫn cũ trên máy học sinh", "Máy in hết giấy trắng", "Màn hình máy học sinh bị giảm độ sáng", "Trình duyệt web chưa cập nhật"],
+                    ans: 0,
+                    exp: "Khi máy chủ chia sẻ máy in nhận IP động và bị đổi IP vào hôm sau, các máy trạm trỏ theo IP cũ sẽ mất kết nối. Cách khắc phục là đặt IP tĩnh cho máy giáo viên."
+                },
+                {
+                    q: "Để các máy tính học sinh có thể nhìn thấy và mở thư mục đề thi chia sẻ từ máy giáo viên trong mạng nội bộ Windows, hồ sơ mạng trên máy giáo viên phải đặt ở chế độ nào?",
+                    options: ["Public Network (Mạng công cộng)", "Private Network (Mạng riêng tư)", "Airplane Mode (Chế độ máy bay)", "Hotspot 4G"],
+                    ans: 1,
+                    exp: "Chế độ Private Network cho phép tính năng tìm kiếm thiết bị trong mạng (Network Discovery) và chia sẻ tệp/máy in hoạt động."
+                },
+                {
+                    q: "Nhánh Trí tuệ nhân tạo nào có khả năng sáng tạo ra nội dung hoàn toàn mới (văn bản, tranh vẽ, âm nhạc, mã nguồn) từ câu lệnh mô tả của người dùng?",
+                    options: ["AI Tạo sinh (Generative AI)", "Nhận dạng ký tự quang học (OCR)", "Hệ chuyên gia y khoa", "Tìm kiếm nhị phân"],
+                    ans: 0,
+                    exp: "Generative AI (AI Tạo sinh) học quy luật từ dữ liệu lớn để sinh ra nội dung văn bản, hình ảnh, âm thanh mới."
+                },
+                {
+                    q: "Tính năng mở khóa điện thoại bằng nhận diện khuôn mặt (FaceID) và camera giám sát tự động đọc biển số xe thuộc ứng dụng của lĩnh vực AI nào?",
+                    options: ["Thị giác máy tính (Computer Vision)", "Tổng hợp giọng nói (TTS)", "Hệ quản trị cơ sở dữ liệu", "Dịch máy tự động"],
+                    ans: 0,
+                    exp: "Computer Vision trang bị cho máy tính khả năng thu nhận và phân tích hình ảnh/video từ camera."
+                },
+                {
+                    q: "Trong Học máy (Machine Learning), cách huấn luyện mô hình bằng việc đưa 10.000 email đã được con người gắn sẵn nhãn 'Thư rác' hoặc 'Thư thường' để máy học cách phân loại gọi là gì?",
+                    options: ["Học có giám sát (Supervised Learning)", "Học không giám sát (Unsupervised Learning)", "Học tăng cường (Reinforcement Learning)", "Lập trình hướng đối tượng"],
+                    ans: 0,
+                    exp: "Học có giám sát sử dụng tập dữ liệu huấn luyện đã có sẵn nhãn đáp án mẫu."
+                },
+                {
+                    q: "Hiện tượng 'Ảo giác' (Hallucination) ở các công cụ AI tạo sinh như ChatGPT hay Gemini nghĩa là gì?",
+                    options: ["AI tự động tắt nguồn máy tính của người dùng", "AI dự đoán từ theo xác suất nên có thể tự tin bịa ra thông tin, trích dẫn hoặc sự kiện không có thật", "AI làm màn hình máy tính bị nhòe màu", "AI chỉ trả lời được các phép tính cộng trừ"],
+                    ans: 1,
+                    exp: "Hallucination là việc mô hình ngôn ngữ tạo ra câu trả lời nghe rất hợp lý nhưng sai sự thật, do đó người dùng luôn phải kiểm chứng lại."
+                },
+                {
+                    q: "Khi sử dụng một bức ảnh trên Internet có gắn giấy phép Creative Commons ký hiệu <strong>CC BY-NC</strong>, người dùng được phép làm gì?",
+                    options: ["Được bán bức ảnh đó để thu lợi nhuận mà không cần ghi tên tác giả", "Được sử dụng miễn phí cho mục đích học tập/phi thương mại và bắt buộc phải ghi rõ tên tác giả gốc", "Được nhận mình là tác giả của bức ảnh", "Không được phép tải về dưới mọi hình thức"],
+                    ans: 1,
+                    exp: "BY (Attribution) = Phải ghi công tác giả; NC (Non-Commercial) = Chỉ dùng phi thương mại."
+                },
+                {
+                    q: "Hành vi nào sau đây giúp bảo vệ an toàn tài khoản mạng xã hội và ngân hàng số hiệu quả nhất trước nguy cơ bị đánh cắp mật khẩu?",
+                    options: ["Đặt mật khẩu là ngày tháng năm sinh cho dễ nhớ", "Bật xác thực hai yếu tố (2FA) và không bấm vào các đường link lạ gửi qua tin nhắn", "Dùng chung một mật khẩu cho tất cả các trang web", "Chia sẻ mã OTP cho nhân viên tự xưng là ngân hàng qua điện thoại"],
+                    ans: 1,
+                    exp: "Xác thực 2 yếu tố (2FA) kết hợp cảnh giác với liên kết giả mạo (Phishing) giúp bảo vệ tài khoản ngay cả khi lộ mật khẩu."
+                },
+                {
+                    q: "Trong một bảng của Cơ sở dữ liệu quan hệ, Khóa chính (Primary Key) có tính chất nào giống với số Căn cước công dân (CCCD) của mỗi người?",
+                    options: ["Có thể để trống nếu chưa thích nhập", "Xác định duy nhất mỗi bản ghi, không được trùng lặp và không được để trống (NOT NULL)", "Nhiều người có thể dùng chung một số khóa chính", "Chỉ lưu được chữ cái tiếng Việt"],
+                    ans: 1,
+                    exp: "Khóa chính bắt buộc phải duy nhất (UNIQUE) và không rỗng (NOT NULL) để phân biệt từng bản ghi trong bảng."
+                },
+                {
+                    q: "Khi viết câu lệnh truy vấn SQL để tìm danh sách các học sinh chưa nhập số điện thoại (cột <code>SDT</code> đang bỏ trống), cách viết điều kiện nào sau đây là ĐÚNG?",
+                    options: ["WHERE SDT = NULL", "WHERE SDT IS NULL", "WHERE SDT == ''", "WHERE SDT = 0"],
+                    ans: 1,
+                    exp: "Trong SQL, giá trị rỗng chưa xác định phải kiểm tra bằng toán tử IS NULL (không dùng dấu = NULL)."
+                },
+                {
+                    q: "Trong dây chuyền phát triển một ứng dụng phần mềm, ai là người đóng vai trò cầu nối đi gặp khách hàng khảo sát nhu cầu thực tế rồi viết tài liệu đặc tả tính năng cho đội ngũ lập trình viên?",
+                    options: ["Chuyên viên Phân tích nghiệp vụ (Business Analyst - BA)", "Kỹ thuật viên sửa chữa máy in", "Quản trị viên mạng LAN", "Chuyên viên lắp đặt cáp quang"],
+                    ans: 0,
+                    exp: "BA (Business Analyst) chịu trách nhiệm phân tích yêu cầu nghiệp vụ của khách hàng và truyền đạt lại cho đội phát triển phần mềm."
+                },
+                {
+                    q: "Vị trí nghề nghiệp nào trong ngành CNTT chuyên thực hiện việc viết kịch bản chạy thử nghiệm ứng dụng để phát hiện lỗi (bug) trước khi bàn giao sản phẩm cho khách hàng?",
+                    options: ["Kỹ sư Kiểm thử phần mềm (QA/QC Tester)", "Quản trị viên Cơ sở dữ liệu (DBA)", "Chuyên viên thiết kế đồ họa in ấn", "Kỹ sư lắp đặt trạm phát sóng"],
+                    ans: 0,
+                    exp: "Tester/QA kiểm thử phần mềm thủ công hoặc tự động để tìm lỗi và đảm bảo chất lượng sản phẩm."
+                },
+                {
+                    q: "Công việc chính của Chuyên gia An ninh mạng (Cybersecurity) trong một doanh nghiệp là gì?",
+                    options: ["Viết nội dung quảng cáo trên mạng xã hội", "Rà soát lỗ hổng hệ thống, cấu hình tường lửa và bảo vệ dữ liệu trước các cuộc tấn công mạng", "Sửa chữa bàn phím và chuột máy tính bị hỏng", "Nhập liệu hóa đơn bán hàng hàng ngày"],
+                    ans: 1,
+                    exp: "Chuyên gia An ninh mạng bảo vệ hạ tầng mạng, máy chủ và dữ liệu khỏi nguy cơ xâm nhập trái phép."
+                }
+            ],
+
+            // 6 CÂU RIÊNG PHẦN I CHO PHÂN BAN ICT (CÂU 19 ĐẾN CÂU 24)
+            part1ICT: [
+                {
+                    q: "[Phân ban ICT] Trong ngôn ngữ HTML5, cặp thẻ và thuộc tính nào dùng để tạo siêu liên kết mở trang <code>https://vnexpress.net</code> ở một thẻ (tab) trình duyệt mới?",
+                    options: ["<a href='https://vnexpress.net' target='_blank'>Tin tức</a>", "<a src='https://vnexpress.net' new='true'>Tin tức</a>", "<link href='https://vnexpress.net' target='_blank'>Tin tức</link>", "<a href='https://vnexpress.net' target='_self'>Tin tức</a>"],
+                    ans: 0,
+                    exp: "Thẻ <a> dùng thuộc tính href chứa đường dẫn và target='_blank' để mở liên kết sang tab mới."
+                },
+                {
+                    q: "[Phân ban ICT] Khi tạo bảng biểu bằng HTML, để gộp 3 ô liên tiếp trên cùng một hàng ngang thành một ô tiêu đề duy nhất, ta sử dụng thuộc tính nào cho thẻ <code>&lt;th&gt;</code>?",
+                    options: ["rowspan='3'", "colspan='3'", "merge='3'", "width='3'"],
+                    ans: 1,
+                    exp: "colspan (Column Span) dùng để gộp các cột theo chiều ngang; rowspan dùng để gộp các hàng theo chiều dọc."
+                },
+                {
+                    q: "[Phân ban ICT] Trong biểu mẫu HTML (<code>&lt;form&gt;</code>), để người dùng chỉ được chọn duy nhất 1 giới tính ('Nam' hoặc 'Nữ') từ 2 nút tròn, các thẻ <code>&lt;input type='radio'&gt;</code> phải thỏa mãn điều kiện gì?",
+                    options: ["Phải có cùng giá trị thuộc tính name", "Phải có cùng giá trị thuộc tính id", "Phải đặt bên trong thẻ <table>", "Phải dùng type='checkbox'"],
+                    ans: 0,
+                    exp: "Các nút radio cùng một nhóm lựa chọn bắt buộc phải có chung thuộc tính name."
+                },
+                {
+                    q: "[Phân ban ICT] Một thẻ <code>&lt;div&gt;</code> có CSS: <code>width: 200px; padding: 10px; border: 5px solid red;</code> (giữ mặc định <code>box-sizing: content-box</code>). Chiều rộng thực tế của hộp tính cả phần đệm (padding) và đường viền (border) là bao nhiêu?",
+                    options: ["200px", "215px", "230px", "250px"],
+                    ans: 2,
+                    exp: "Chiều rộng tổng = 200 (content) + 10*2 (padding trái/phải) + 5*2 (border trái/phải) = 230px."
+                },
+                {
+                    q: "[Phân ban ICT] Khi viết câu lệnh SQL thống kê số học sinh từng lớp và chỉ giữ lại các lớp có sĩ số từ 40 trở lên, mệnh đề nào phải được dùng để lọc điều kiện <code>COUNT(MaHS) &gt;= 40</code>?",
+                    options: ["Mệnh đề WHERE đặt trước GROUP BY", "Mệnh đề HAVING đặt sau GROUP BY", "Mệnh đề ORDER BY đặt cuối câu lệnh", "Mệnh đề SELECT đặt đầu câu lệnh"],
+                    ans: 1,
+                    exp: "Điều kiện lọc dựa trên hàm thống kê (COUNT, SUM, AVG...) bắt buộc phải viết trong mệnh đề HAVING sau GROUP BY."
+                },
+                {
+                    q: "[Phân ban ICT] Cho 2 bảng <code>LOP(<u>MaLop</u>, TenLop)</code> và <code>HOCSINH(<u>MaHS</u>, HoTen, MaLop)</code> có khóa ngoại <code>MaLop</code>. Nếu bảng <code>HOCSINH</code> đang có học sinh thuộc lớp <code>'12A1'</code>, điều gì xảy ra khi chạy lệnh <code>DELETE FROM LOP WHERE MaLop = '12A1';</code>?",
+                    options: ["Hệ quản trị CSDL báo lỗi và từ chối xóa vì vi phạm ràng buộc toàn vẹn tham chiếu khóa ngoại", "Tự động xóa sạch cả trường học", "Chỉ xóa tên lớp và giữ nguyên mã lớp", "Chuyển toàn bộ học sinh sang lớp 12A2"],
+                    ans: 0,
+                    exp: "Không thể xóa bản ghi ở bảng Cha (LOP) khi vẫn còn bản ghi ở bảng Con (HOCSINH) đang tham chiếu tới khóa chính đó."
+                }
+            ],
+
+            // 6 CÂU RIÊNG PHẦN I CHO PHÂN BAN CS (CÂU 19 ĐẾN CÂU 24)
+            part1CS: [
+                {
+                    q: "[Phân ban CS] Điều kiện tiên quyết bắt buộc để có thể áp dụng thuật toán Tìm kiếm nhị phân (Binary Search) trên một danh sách gồm <code>n</code> phần tử là gì?",
+                    options: ["Danh sách phải có số lượng phần tử là số chẵn", "Danh sách đầu vào phải được sắp xếp theo thứ tự tăng dần hoặc giảm dần", "Tất cả phần tử trong danh sách phải là số nguyên dương", "Danh sách không được chứa phần tử trùng nhau"],
+                    ans: 1,
+                    exp: "Tìm kiếm nhị phân dựa trên việc so sánh với phần tử giữa để loại bỏ một nửa dãy số, nên danh sách bắt buộc phải được sắp xếp đơn điệu trước."
+                },
+                {
+                    q: "[Phân ban CS] Một danh sách đã được sắp xếp tăng dần gồm <code>1000</code> số nguyên. Nếu áp dụng thuật toán Tìm kiếm nhị phân, số lần lặp kiểm tra tối đa trong trường hợp xấu nhất là khoảng bao nhiêu bước?",
+                    options: ["10 bước", "100 bước", "500 bước", "1000 bước"],
+                    ans: 0,
+                    exp: "Vì 2^10 = 1024 > 1000 nên độ phức tạp O(log₂ n) chỉ cần tối đa khoảng 10 bước chia đôi để tìm ra kết quả."
+                },
+                {
+                    q: "[Phân ban CS] Thuật toán sắp xếp nào hoạt động giống cách người chơi bài xếp quân bài trên tay: lấy lần lượt từng phần tử và chèn nó vào đúng vị trí trong đoạn danh sách đã được sắp xếp ở phía trước?",
+                    options: ["Sắp xếp chọn (Selection Sort)", "Sắp xếp nổi bọt (Bubble Sort)", "Sắp xếp chèn (Insertion Sort)", "Tìm kiếm tuần tự (Linear Search)"],
+                    ans: 2,
+                    exp: "Insertion Sort (Sắp xếp chèn) duy trì một đoạn con đã sắp xếp ở đầu dãy và chèn từng phần tử tiếp theo vào đúng thứ tự."
+                },
+                {
+                    q: "[Phân ban CS] Trong Python, cho danh sách <code>A = [10, 25, 30, 45, 60]</code>. Khi chạy thuật toán tìm kiếm nhị phân tìm số <code>K = 45</code>, giá trị chỉ số phần tử giữa <code>mid = (left + right) // 2</code> ở bước lặp đầu tiên là bao nhiêu?",
+                    options: ["mid = 1", "mid = 2", "mid = 3", "mid = 4"],
+                    ans: 1,
+                    exp: "Ban đầu left = 0, right = 4 => mid = (0 + 4) // 2 = 2 (tương ứng phần tử A[2] = 30)."
+                },
+                {
+                    q: "[Phân ban CS] Độ phức tạp thời gian của thuật toán Sắp xếp chọn (Selection Sort) trên danh sách <code>n</code> phần tử là bao nhiêu?",
+                    options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+                    ans: 3,
+                    exp: "Selection Sort sử dụng 2 vòng lặp lồng nhau thực hiện n(n-1)/2 phép so sánh nên độ phức tạp là O(n²)."
+                },
+                {
+                    q: "[Phân ban CS] Khi huấn luyện một mô hình Học máy (Machine Learning), vì sao các kỹ sư dữ liệu luôn chia dữ liệu ban đầu thành tập Huấn luyện (Training set) và tập Kiểm thử (Test set) riêng biệt?",
+                    options: ["Để giảm dung lượng ổ cứng lưu trữ", "Để đánh giá khách quan khả năng dự đoán của mô hình trên dữ liệu mới và phát hiện hiện tượng học vẹt (Overfitting)", "Để máy tính chạy nhanh gấp 10 lần", "Vì Python không đọc được tệp tin lớn"],
+                    ans: 1,
+                    exp: "Kiểm thử trên tập dữ liệu độc lập chưa từng dùng khi huấn luyện giúp kiểm tra mô hình có thực sự hiểu quy luật hay chỉ học thuộc lòng dữ liệu cũ."
+                }
+            ],
+
+            // PHẦN II - 2 CÂU CHUNG (CÂU 25 & CÂU 26)
+            part2Common: [
+                {
+                    id: "c25",
+                    title: "Câu 25 (Phần chung - Tình huống Mạng văn phòng & Chia sẻ máy in)",
+                    stem: "Một văn phòng có 20 nhân viên làm việc trên một mặt bằng rộng. Kỹ thuật viên nối dây từ Modem quang nhà mạng vào <strong>cổng WAN của Router chính</strong> (IP tĩnh <code>192.168.1.1</code>, bật cấp IP tự động DHCP từ <code>192.168.1.10</code> đến <code>192.168.1.200</code>). Từ Router chính nối tới một <strong>Switch 24 cổng</strong> để cấp mạng có dây cho máy tính bàn và nối tới một cục phát Wi-Fi (Access Point). Máy tính kế toán có cắm máy in qua cổng USB và chia sẻ cho cả văn phòng dùng chung. Xét các nhận định sau:",
+                    items: [
+                        { label: "a)", text: "Khi lắp cục phát Wi-Fi (Access Point) nối với Switch, kỹ thuật viên cần tắt chức năng cấp IP (DHCP) trên cục phát Wi-Fi đó và cắm dây mạng vào <strong>cổng LAN</strong> của nó để mọi thiết bị có dây và không dây chung một lớp mạng <code>192.168.1.x</code>.", ans: true, exp: "Đúng. Làm vậy giúp tránh tạo ra 2 lớp mạng tách biệt (Double NAT), đảm bảo nhân viên dùng Wi-Fi vẫn nhìn thấy máy in chung." },
+                        { label: "b)", text: "Để tránh lỗi hôm trước in được nhưng hôm sau báo 'Printer Offline' do máy tính kế toán bị đổi số IP, nên cài đặt <strong>IP tĩnh</strong> <code>192.168.1.5</code> cho máy tính kế toán (nằm ngoài vùng cấp DHCP <code>.10 – .200</code>).", ans: true, exp: "Đúng. IP tĩnh giúp địa chỉ máy chủ in không bao giờ thay đổi, đồng thời đặt ngoài dải DHCP giúp tránh bị cấp trùng IP." },
+                        { label: "c)", text: "Nếu vô tình một nhân viên cắm cả hai đầu của một sợi dây mạng vào hai lỗ trống trên cùng chiếc Switch phổ thông này, toàn bộ mạng công ty sẽ bị treo đơ do gói tin chạy vòng lặp vô tận (Switching Loop).", ans: true, exp: "Đúng. Cắm vòng kín 2 cổng trên Switch thường sẽ tạo bão gói tin quảng bá làm treo toàn bộ mạng nội bộ." },
+                        { label: "d)", text: "Nếu công ty mở thêm kho hàng cách văn phòng 220 mét và kéo thẳng một sợi cáp mạng đồng Cat6 từ Switch sang kho hàng mà không lắp thêm thiết bị trung gian thì mạng vẫn chạy ổn định 100%.", ans: false, exp: "Sai. Dây cáp mạng đồng chỉ truyền tốt trong phạm vi tối đa 100 mét; xa 220 mét tín hiệu sẽ suy hao mạnh gây mất mạng (cần dùng cáp quang hoặc đặt thêm Switch trung gian)." }
+                    ]
+                },
+                {
+                    id: "c26",
+                    title: "Câu 26 (Phần chung - Cơ sở dữ liệu & Phân tích câu lệnh SQL)",
+                    stem: "Hệ thống quản lý mượn sách của thư viện trường gồm 2 bảng:<br>• <code>SACH(<u>MaSach</u>, TenSach, SoLuong)</code><br>• <code>MUONTRA(<u>MaHS</u>, <u>MaSach</u>, NgayMuon, NgayTra)</code> với <code>MaSach</code> là khóa ngoại tham chiếu tới <code>SACH(MaSach)</code>.<br>Đánh giá tính Đúng/Sai của các nhận định sau:",
+                    items: [
+                        { label: "a)", text: "Khóa chính của bảng <code>MUONTRA</code> là khóa chính ghép gồm 2 cột <code>(MaHS, MaSach)</code>, nghĩa là một học sinh có thể mượn nhiều cuốn sách khác nhau nhưng không thể mượn trùng cùng một mã sách hai lần cùng lúc.", ans: true, exp: "Đúng. Cặp giá trị (MaHS, MaSach) xác định duy nhất từng dòng trong bảng MUONTRA." },
+                        { label: "b)", text: "Nếu trong bảng <code>SACH</code> chưa có mã sách <code>'S099'</code> thì câu lệnh <code>INSERT INTO MUONTRA VALUES ('HS01', 'S099', '2026-05-10', NULL);</code> sẽ bị hệ quản trị CSDL từ chối vì vi phạm khóa ngoại.", ans: true, exp: "Đúng. Giá trị khóa ngoại 'S099' bắt buộc phải tồn tại trước ở cột khóa chính MaSach của bảng cha SACH." },
+                        { label: "c)", text: "Để tìm danh sách các lượt mượn chưa trả sách (cột <code>NgayTra</code> đang để trống), câu lệnh <code>SELECT * FROM MUONTRA WHERE NgayTra = NULL;</code> sẽ trả về đầy đủ danh sách học sinh chưa trả sách.", ans: false, exp: "Sai. Muốn kiểm tra ô dữ liệu trống trong SQL phải dùng <code>WHERE NgayTra IS NULL</code>, viết <code>= NULL</code> sẽ không trả về dòng nào." },
+                        { label: "d)", text: "Để thống kê các mã sách được mượn từ 10 lượt trở lên, ta dùng mệnh đề <code>GROUP BY MaSach HAVING COUNT(MaHS) >= 10</code>.", ans: true, exp: "Đúng. Gom nhóm theo MaSach bằng GROUP BY và lọc điều kiện trên hàm đếm COUNT bằng HAVING." }
+                    ]
+                }
+            ],
+
+            // PHẦN II - 2 CÂU RIÊNG PHÂN BAN ICT (CÂU 27 & CÂU 28)
+            part2ICT: [
+                {
+                    id: "ict27",
+                    title: "Câu 27 (Phần riêng ICT - Thiết kế Web HTML5 & CSS3)",
+                    stem: "Một học sinh thiết kế khung đăng ký tham gia câu lạc bộ bằng mã HTML và CSS sau:<br><pre class='mt-2 p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto'>&lt;style&gt;\n  .hop-dk { width: 300px; padding: 15px; border: 3px solid #2563eb; box-sizing: border-box; }\n&lt;/style&gt;\n&lt;form class=\"hop-dk\"&gt;\n  &lt;label for=\"hoten\"&gt;Họ và tên:&lt;/label&gt;\n  &lt;input type=\"text\" id=\"hoten\" name=\"hoten\" required&gt;&lt;br&gt;\n  &lt;input type=\"radio\" name=\"clb\" value=\"Tin\"&gt; CLB Tin học\n  &lt;input type=\"radio\" name=\"clb\" value=\"Robot\"&gt; CLB Robotics&lt;br&gt;\n  &lt;button type=\"submit\"&gt;Đăng ký&lt;/button&gt;\n&lt;/form&gt;</pre>",
+                    items: [
+                        { label: "a)", text: "Nhờ thuộc tính <code>box-sizing: border-box;</code>, chiều rộng thực tế của khung <code>.hop-dk</code> tính cả đường viền (border) vẫn giữ đúng bằng <code>300px</code> chứ không bị phình to ra.", ans: true, exp: "Đúng. border-box gộp cả padding và border vào bên trong chiều rộng 300px." },
+                        { label: "b)", text: "Khi bấm chuột vào chữ 'Họ và tên:', con trỏ nhập liệu sẽ tự động nhảy vào ô gõ chữ nhờ cặp thuộc tính <code>for=\"hoten\"</code> và <code>id=\"hoten\"</code> khớp nhau.", ans: true, exp: "Đúng. Thẻ <label for='...'> liên kết trực tiếp với ô nhập liệu có id tương ứng." },
+                        { label: "c)", text: "Học sinh có thể tích chọn cùng lúc cả hai câu lạc bộ 'CLB Tin học' và 'CLB Robotics' khi đăng ký.", ans: false, exp: "Sai. Hai nút type='radio' dùng chung thuộc tính name='clb' nên chỉ cho phép chọn duy nhất 1 phương án." },
+                        { label: "d)", text: "Nếu để trống ô 'Họ và tên' mà bấm nút 'Đăng ký', trình duyệt sẽ chặn không cho gửi biểu mẫu nhờ thuộc tính <code>required</code>.", ans: true, exp: "Đúng. Thuộc tính required bắt buộc người dùng nhập dữ liệu trước khi gửi form." }
+                    ]
+                },
+                {
+                    id: "ict28",
+                    title: "Câu 28 (Phần riêng ICT - Tổ chức & Bảo mật Cơ sở dữ liệu)",
+                    stem: "Một cửa hàng sách quản lý bán hàng qua 3 bảng: <code>KHACH(<u>MaKH</u>, TenKH, SDT)</code>, <code>HOADON(<u>MaHD</u>, MaKH, NgayBan, TongTien)</code> và <code>CT_HOADON(<u>MaHD</u>, <u>MaSach</u>, SoLuong)</code>. Xét các nhận định sau:",
+                    items: [
+                        { label: "a)", text: "Việc tách thông tin khách hàng ra bảng <code>KHACH</code> riêng thay vì gõ lại tên và số điện thoại vào mọi hóa đơn giúp tránh dư thừa dữ liệu và dễ dàng cập nhật khi khách đổi số điện thoại.", ans: true, exp: "Đúng. Đây là lợi ích cốt lõi của việc chuẩn hóa tách bảng trong CSDL quan hệ." },
+                        { label: "b)", text: "Cột <code>SDT</code> trong bảng <code>KHACH</code> nên gắn ràng buộc <code>UNIQUE</code> nếu cửa hàng quy định mỗi số điện thoại chỉ được đăng ký một thẻ thành viên duy nhất.", ans: true, exp: "Đúng. Ràng buộc UNIQUE ngăn chặn việc nhập trùng số điện thoại của hai khách hàng khác nhau." },
+                        { label: "c)", text: "Để bảo mật dữ liệu, nhân viên thu ngân chỉ nên được cấp quyền thêm hóa đơn mới (<code>INSERT</code>) và xem giá sách (<code>SELECT</code>), không cấp quyền xóa toàn bộ bảng (<code>DROP TABLE</code>).", ans: true, exp: "Đúng. Phân quyền đúng chức năng giúp ngăn ngừa rủi ro xóa nhầm hoặc gian lận dữ liệu." },
+                        { label: "d)", text: "Câu lệnh <code>SELECT MaKH, SUM(TongTien) FROM HOADON GROUP BY MaKH ORDER BY SUM(TongTien) ASC;</code> sẽ xếp khách hàng mua nhiều tiền nhất lên đầu danh sách.", ans: false, exp: "Sai. Từ khóa ASC xếp tăng dần (ít tiền nhất đứng đầu); muốn nhiều nhất đứng đầu phải dùng DESC." }
+                    ]
+                }
+            ],
+
+            // PHẦN II - 2 CÂU RIÊNG PHÂN BAN CS (CÂU 27 & CÂU 28)
+            part2CS: [
+                {
+                    id: "cs27",
+                    title: "Câu 27 (Phần riêng CS - Truy vết Thuật toán Tìm kiếm nhị phân Python)",
+                    stem: "Cho đoạn mã Python thực hiện tìm kiếm nhị phân trên danh sách đã sắp xếp tăng dần:<br><pre class='mt-2 p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto'>def tim_kiem(A, K):\n    left, right = 0, len(A) - 1\n    buoc = 0\n    while left &lt;= right:\n        buoc += 1\n        mid = (left + right) // 2\n        if A[mid] == K:\n            return mid, buoc\n        elif A[mid] &lt; K:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1, buoc\n\nds = [5, 12, 19, 26, 33, 47, 59, 80]\nprint(tim_kiem(ds, 59))</pre>",
+                    items: [
+                        { label: "a)", text: "Ở lần lặp đầu tiên của hàm <code>tim_kiem(ds, 59)</code>, chỉ số giữa <code>mid</code> bằng <code>3</code> và giá trị <code>ds[mid]</code> đem so sánh là <code>26</code>.", ans: true, exp: "Đúng. len(ds) = 8 => left = 0, right = 7 => mid = (0 + 7) // 2 = 3 => ds[3] = 26." },
+                        { label: "b)", text: "Kết quả in ra màn hình của lệnh <code>print(tim_kiem(ds, 59))</code> là <code>(6, 3)</code> (tìm thấy số 59 tại vị trí chỉ số 6 sau đúng 3 bước lặp).", ans: true, exp: "Đúng. Bước 1: mid=3 (26<59 -> left=4); Bước 2: mid=(4+7)//2=5 (47<59 -> left=6); Bước 3: mid=(6+7)//2=6 (ds[6]==59 -> trả về 6, 3)." },
+                        { label: "c)", text: "Nếu danh sách <code>ds</code> bị xáo trộn lộn xộn chưa sắp xếp thứ tự thì thuật toán trên vẫn luôn tìm kiếm đúng mọi số.", ans: false, exp: "Sai. Tìm kiếm nhị phân bắt buộc danh sách đầu vào phải được sắp xếp sẵn." },
+                        { label: "d)", text: "Nếu sửa điều kiện vòng lặp thành <code>while left &lt; right:</code> (bỏ dấu bằng) thì khi tìm số <code>80</code> ở cuối danh sách, hàm có thể trả về sai kết quả <code>-1</code>.", ans: true, exp: "Đúng. Khi left == right == 7 (vị trí số 80), nếu thiếu dấu '=' vòng lặp sẽ dừng sớm và bỏ sót phần tử cuối cùng." }
+                    ]
+                },
+                {
+                    id: "cs28",
+                    title: "Câu 28 (Phần riêng CS - Thuật toán Sắp xếp & Học máy)",
+                    stem: "Một nhóm học sinh viết chương trình sắp xếp điểm thi bằng thuật toán Sắp xếp chọn (Selection Sort) và xây dựng mô hình Học máy dự đoán kết quả đỗ/trượt của thí sinh dựa trên điểm thi thử. Xét các nhận định sau:",
+                    items: [
+                        { label: "a)", text: "Bài toán dự đoán thí sinh 'Đỗ' hay 'Trượt' dựa trên dữ liệu các năm trước đã có sẵn nhãn kết quả thuộc loại <strong>Học có giám sát (Supervised Learning)</strong>.", ans: true, exp: "Đúng. Dữ liệu huấn luyện đã gắn sẵn nhãn đầu ra (Đỗ/Trượt) nên là Học có giám sát." },
+                        { label: "b)", text: "Việc tách riêng một phần dữ liệu làm tập Kiểm thử (Test set) giúp đánh giá xem mô hình có dự đoán tốt trên thí sinh mới hay chỉ học vẹt dữ liệu cũ.", ans: true, exp: "Đúng. Tập Test độc lập giúp kiểm tra tính tổng quát hóa và tránh hiện tượng học vẹt (Overfitting)." },
+                        { label: "c)", text: "Khi sắp xếp một danh sách gồm <code>n</code> số bằng thuật toán Sắp xếp chọn (Selection Sort), độ phức tạp thời gian luôn là <code>O(n²)</code> kể cả khi danh sách ban đầu đã xếp sẵn từ bé đến lớn.", ans: true, exp: "Đúng. Selection Sort luôn phải quét hết đoạn còn lại để tìm số nhỏ nhất ở mỗi vòng nên luôn tốn n(n-1)/2 phép so sánh." },
+                        { label: "d)", text: "Thuật toán Sắp xếp chèn (Insertion Sort) có độ phức tạp thời gian là <code>O(log n)</code> nên chạy nhanh hơn Tìm kiếm nhị phân.", ans: false, exp: "Sai. Insertion Sort có độ phức tạp O(n²), chậm hơn nhiều so với O(log n) của Tìm kiếm nhị phân." }
+                    ]
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT & INITIALIZATION
+        // =========================================================================
+        let allLessons = [];
+        curriculum.forEach((ch, chIdx) => {
+            ch.lessons.forEach(lesson => {
+                allLessons.push({ ...lesson, chapterTitle: ch.title, chapterIdx: chIdx });
+            });
+        });
+
+        let currentLessonIndex = 0;
+        let completedLessons = JSON.parse(localStorage.getItem('th12_pro_completed') || '[]');
+        let selectedTrack = 'ICT'; // 'ICT' or 'CS'
+
+        let examAnswersP1 = {};
+        let examAnswersP2 = {};
+        let examSubmitted = false;
+        let showWrongOnly = false;
+        let timerInterval = null;
+        let timeLeftSeconds = 50 * 60;
+
+        const presets = {
+            navbar: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  nav ul { list-style-type: none; display: flex; gap: 12px; background: #0f172a; padding: 12px; border-radius: 8px; margin: 0; }
+  nav a { color: white; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; padding: 6px 12px; border-radius: 6px; }
+  nav a:hover { background: #4f46e5; }
+</style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#home">Trang chủ</a></li>
+      <li><a href="#ai">Trí tuệ nhân tạo</a></li>
+      <li><a href="https://moet.gov.vn" target="_blank">Cổng BGD</a></li>
+    </ul>
+  </nav>
+</body>
+</html>`,
+            table: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  table { border-collapse: collapse; width: 100%; font-family: sans-serif; }
+  th, td { border: 1px solid #475569; padding: 8px; text-align: center; }
+  th { background: #dbeafe; }
+</style>
+</head>
+<body>
+  <table>
+    <tr><th rowspan="2">SBD</th><th colspan="2">Điểm thi THPT</th></tr>
+    <tr><th>Phần I</th><th>Phần II</th></tr>
+    <tr><td>120045</td><td>5.75</td><td>3.50</td></tr>
+  </table>
+</body>
+</html>`,
+            form: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  form { font-family: sans-serif; max-width: 300px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  input[type=text] { width: 92%; padding: 6px; margin: 4px 0 10px 0; }
+</style>
+</head>
+<body>
+  <form>
+    <label for="ten"><b>Họ và tên:</b></label><br>
+    <input type="text" id="ten" name="ten" required placeholder="Nhập họ tên..."><br>
+    <b>Chọn định hướng:</b><br>
+    <input type="radio" name="ban" value="ICT" checked> Tin học Ứng dụng (ICT)<br>
+    <input type="radio" name="ban" value="CS"> Khoa học Máy tính (CS)<br><br>
+    <button type="submit">Đăng ký dự thi</button>
+  </form>
+</body>
+</html>`
+        };
+
+        function initApp() {
+            if (localStorage.getItem('th12_pro_theme') === 'dark' || 
+               (!localStorage.getItem('th12_pro_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-amber-400';
+            }
+            renderSidebar();
+            updateProgressUI();
+            loadLesson(0);
+            renderExam();
+        }
+
+        // =========================================================================
+        // 4. SIDEBAR & LESSON NAVIGATION
+        // =========================================================================
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            nav.innerHTML = curriculum.map(ch => `
+                <div class="space-y-1">
+                    <div class="px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid ${ch.icon} text-indigo-600 dark:text-indigo-400 w-4 text-center"></i>
+                        <span>${ch.title}</span>
+                    </div>
+                    <div class="space-y-1">
+                        ${ch.lessons.map(lesson => {
+                            const globalIdx = allLessons.findIndex(l => l.id === lesson.id);
+                            const isActive = globalIdx === currentLessonIndex;
+                            const isDone = completedLessons.includes(lesson.id);
+                            return `
+                                <button onclick="selectLessonFromSidebar(${globalIdx})" 
+                                    class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-[13px] flex items-start gap-2.5 transition-all ${
+                                        isActive 
+                                        ? 'bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-bold' 
+                                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                                    }">
+                                    <i class="mt-1 text-xs ${isDone ? 'fa-solid fa-circle-check text-emerald-500' : 'fa-regular fa-circle text-slate-400'}"></i>
+                                    <span class="line-clamp-2 leading-snug">${lesson.title}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectLessonFromSidebar(index) {
+            switchMode('learn');
+            loadLesson(index);
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+
+        function loadLesson(index) {
+            currentLessonIndex = index;
+            const lesson = allLessons[index];
+            const isDone = completedLessons.includes(lesson.id);
+
+            document.getElementById('lesson-chapter-badge').textContent = lesson.chapterTitle;
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-body').innerHTML = lesson.content;
+
+            const statusBadge = document.getElementById('lesson-status-badge');
+            const completeBtn = document.getElementById('mark-complete-btn');
+            if (isDone) {
+                statusBadge.innerHTML = '<span class="text-emerald-600 dark:text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Đã hoàn thành</span>';
+                completeBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Bỏ đánh dấu hoàn thành';
+                completeBtn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all flex items-center justify-center gap-2";
+            } else {
+                statusBadge.innerHTML = '<i class="fa-regular fa-circle"></i> Chưa hoàn thành';
+                completeBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Đánh dấu đã hoàn thành';
+                completeBtn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2";
+            }
+
+            document.getElementById('prev-lesson-btn').disabled = index === 0;
+            document.getElementById('prev-lesson-btn').classList.toggle('opacity-40', index === 0);
+            document.getElementById('next-lesson-btn').disabled = index === allLessons.length - 1;
+            document.getElementById('next-lesson-btn').classList.toggle('opacity-40', index === allLessons.length - 1);
+
+            const playground = document.getElementById('playground-container');
+            if (lesson.hasPlayground) {
+                playground.classList.remove('hidden');
+                document.getElementById('playground-code').value = lesson.defaultCode;
+                runPlayground();
+            } else {
+                playground.classList.add('hidden');
+            }
+
+            renderSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateLesson(step) {
+            const nextIdx = currentLessonIndex + step;
+            if (nextIdx >= 0 && nextIdx < allLessons.length) loadLesson(nextIdx);
+        }
+
+        function toggleCompleteCurrent() {
+            const lesson = allLessons[currentLessonIndex];
+            const idx = completedLessons.indexOf(lesson.id);
+            if (idx === -1) {
+                completedLessons.push(lesson.id);
+                showToast("Đã lưu tiến độ hoàn thành bài học!");
+            } else {
+                completedLessons.splice(idx, 1);
+                showToast("Đã bỏ đánh dấu hoàn thành.");
+            }
+            localStorage.setItem('th12_pro_completed', JSON.stringify(completedLessons));
+            updateProgressUI();
+            loadLesson(currentLessonIndex);
+        }
+
+        function updateProgressUI() {
+            const total = allLessons.length;
+            const done = completedLessons.length;
+            const percent = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${percent}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // =========================================================================
+        // 5. PLAYGROUND & SEARCH
+        // =========================================================================
+        function runPlayground() {
+            document.getElementById('playground-preview').srcdoc = document.getElementById('playground-code').value;
+        }
+
+        function loadPreset(type) {
+            if (presets[type]) {
+                document.getElementById('playground-code').value = presets[type];
+                runPlayground();
+                showToast(`Đã nạp mẫu code: ${type.toUpperCase()}`);
+            }
+        }
+
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        function normalizeText(str) {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const raw = e.target.value.trim();
+            clearSearchBtn.classList.toggle('hidden', raw.length === 0);
+            if (!raw) { searchResults.classList.add('hidden'); return; }
+
+            const q = normalizeText(raw);
+            const matches = allLessons.map((lesson, idx) => ({ lesson, idx })).filter(({ lesson }) => {
+                const hay = normalizeText(lesson.title + " " + lesson.keywords + " " + lesson.content.replace(/<[^>]*>/g, ' '));
+                return hay.includes(q);
+            });
+
+            if (matches.length === 0) {
+                searchResults.innerHTML = `<div class="p-4 text-sm text-slate-500 text-center">Không tìm thấy từ khóa "<strong>${raw}</strong>"</div>`;
+            } else {
+                searchResults.innerHTML = matches.map(({ lesson, idx }) => `
+                    <button onclick="selectSearchResult(${idx})" class="w-full text-left p-3.5 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors flex flex-col gap-0.5">
+                        <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">${lesson.chapterTitle}</span>
+                        <span class="text-sm font-bold text-slate-800 dark:text-slate-100">${lesson.title}</span>
+                    </button>
+                `).join('');
+            }
+            searchResults.classList.remove('hidden');
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            searchResults.classList.add('hidden');
+        });
+
+        function selectSearchResult(idx) {
+            searchResults.classList.add('hidden');
+            switchMode('learn');
+            loadLesson(idx);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.add('hidden');
+            }
+        });
+
+        // =========================================================================
+        // 6. ĐỀ THI THỬ TỐT NGHIỆP THPT 2025-2026 (28 CÂU CHUẨN BỘ GD&ĐT)
+        // =========================================================================
+        function switchMode(mode) {
+            const learnView = document.getElementById('learn-view');
+            const examView = document.getElementById('exam-view');
+            const btnLearn = document.getElementById('btn-mode-learn');
+            const btnExam = document.getElementById('btn-mode-exam');
+
+            if (mode === 'learn') {
+                learnView.classList.remove('hidden');
+                examView.classList.add('hidden');
+                btnLearn.className = "px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+                btnExam.className = "px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5";
+            } else {
+                learnView.classList.add('hidden');
+                examView.classList.remove('hidden');
+                btnExam.className = "px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+                btnLearn.className = "px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5";
+                startExamTimer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function selectTrack(track) {
+            if (examSubmitted) {
+                showToast("Hãy bấm 'Làm lại đề mới' nếu muốn đổi phân ban!");
+                return;
+            }
+            selectedTrack = track;
+            const btnICT = document.getElementById('track-btn-ict');
+            const btnCS = document.getElementById('track-btn-cs');
+            const label = document.getElementById('current-track-label');
+
+            if (track === 'ICT') {
+                btnICT.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 transition-all text-left";
+                btnCS.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-white/20 bg-white/5 text-slate-300 hover:border-sky-400 transition-all text-left";
+                label.textContent = "Tin học Ứng dụng (ICT)";
+                label.className = "font-extrabold text-emerald-600 dark:text-emerald-400";
+            } else {
+                btnCS.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-sky-400 bg-sky-500/20 text-sky-300 transition-all text-left";
+                btnICT.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-white/20 bg-white/5 text-slate-300 hover:border-emerald-400 transition-all text-left";
+                label.textContent = "Khoa học Máy tính (CS)";
+                label.className = "font-extrabold text-sky-600 dark:text-sky-400";
+            }
+
+            // Xóa đáp án cũ của 6 câu riêng Phần I (câu 19-24) và 2 câu riêng Phần II (câu 27-28) khi đổi phân ban
+            for (let i = 18; i < 24; i++) delete examAnswersP1[i];
+            delete examAnswersP2['2_0']; delete examAnswersP2['2_1']; delete examAnswersP2['2_2']; delete examAnswersP2['2_3'];
+            delete examAnswersP2['3_0']; delete examAnswersP2['3_1']; delete examAnswersP2['3_2']; delete examAnswersP2['3_3'];
+            renderExam();
+            showToast(`Đã chuyển toàn bộ câu tự chọn sang phân ban ${track}`);
+        }
+
+        function getActivePart1Questions() {
+            const elective = selectedTrack === 'ICT' ? examBank.part1ICT : examBank.part1CS;
+            return [...examBank.part1Common, ...elective];
+        }
+
+        function getActivePart2Questions() {
+            const elective = selectedTrack === 'ICT' ? examBank.part2ICT : examBank.part2CS;
+            return [...examBank.part2Common, ...elective];
+        }
+
+        function startExamTimer() {
+            if (timerInterval || examSubmitted) return;
+            timerInterval = setInterval(() => {
+                if (timeLeftSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam(true);
+                    return;
+                }
+                timeLeftSeconds--;
+                const mins = String(Math.floor(timeLeftSeconds / 60)).padStart(2, '0');
+                const secs = String(timeLeftSeconds % 60).padStart(2, '0');
+                document.getElementById('exam-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function renderExam() {
+            const container = document.getElementById('exam-container');
+            const part1Questions = getActivePart1Questions();
+            const part2Questions = getActivePart2Questions();
+
+            let html = `
+                <!-- PHẦN I: 24 CÂU TRẮC NGHIỆM 4 LỰA CHỌN -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs">
+                    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+                        <h3 class="text-lg sm:text-xl font-black text-indigo-600 dark:text-indigo-400">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (6,0 điểm)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Gồm 18 câu chung (Câu 1–18) và 6 câu riêng phân ban <strong>${selectedTrack}</strong> (Câu 19–24). Mỗi câu đúng được 0,25 điểm.</p>
+                    </div>
+                    <div class="space-y-6">
+                        ${part1Questions.map((item, idx) => `
+                            <div id="p1-card-${idx}" class="exam-item-card p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
+                                <div class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-white mb-3 leading-relaxed">
+                                    <span class="text-indigo-600 dark:text-indigo-400">Câu ${idx + 1}:</span> ${item.q}
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    ${item.options.map((opt, optIdx) => {
+                                        const isChecked = examAnswersP1[idx] === optIdx;
+                                        return `
+                                            <label id="p1-${idx}-opt-${optIdx}" onclick="selectP1(${idx}, ${optIdx})"
+                                                class="flex items-start gap-2.5 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-indigo-500 transition-all text-xs sm:text-sm">
+                                                <input type="radio" name="p1_q_${idx}" class="mt-0.5 accent-indigo-600" ${isChecked ? 'checked' : ''} ${examSubmitted ? 'disabled' : ''}>
+                                                <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}</span>
+                                            </label>
+                                        `;
+                                    }).join('')}
+                                </div>
+                                <div id="p1-exp-${idx}" class="hidden mt-3 p-3 rounded-xl text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800">
+                                    <strong><i class="fa-solid fa-lightbulb mr-1"></i> Giải thích dễ hiểu:</strong> ${item.exp}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- PHẦN II: 4 CÂU ĐÚNG / SAI (CÂU 25 - 28) -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs">
+                    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+                        <h3 class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">PHẦN II. Câu trắc nghiệm đúng sai (4,0 điểm)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Gồm 2 câu Phần chung (Câu 25–26) và 2 câu Phần riêng phân ban <strong>${selectedTrack}</strong> (Câu 27–28). Trong mỗi ý a), b), c), d) chọn Đúng hoặc Sai.</p>
+                    </div>
+                    <div class="space-y-6">
+                        ${part2Questions.map((qObj, qIdx) => `
+                            <div id="p2-card-${qIdx}" class="exam-item-card p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">${qObj.title}</div>
+                                <div class="text-sm sm:text-[15px] text-slate-900 dark:text-white mb-4 leading-relaxed">
+                                    ${qObj.stem}
+                                </div>
+                                <div class="space-y-2.5">
+                                    ${qObj.items.map((sub, subIdx) => `
+                                        <div id="p2-${qIdx}-sub-${subIdx}" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                                <div class="text-xs sm:text-sm flex-1 leading-relaxed">
+                                                    <strong class="text-indigo-600 dark:text-indigo-400 mr-1">${sub.label}</strong> ${sub.text}
+                                                </div>
+                                                <div class="flex items-center gap-2 shrink-0">
+                                                    <button type="button" id="btn-p2-${qIdx}-${subIdx}-true" onclick="selectP2(${qIdx}, ${subIdx}, true)"
+                                                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all">
+                                                        Đúng
+                                                    </button>
+                                                    <button type="button" id="btn-p2-${qIdx}-${subIdx}-false" onclick="selectP2(${qIdx}, ${subIdx}, false)"
+                                                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all">
+                                                        Sai
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div id="p2-exp-${qIdx}-${subIdx}" class="hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                                <span class="font-extrabold ${sub.ans ? 'text-emerald-600' : 'text-rose-600'}">[Đáp án chuẩn: ${sub.ans ? 'Đúng' : 'Sai'}]</span> ${sub.exp}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function selectP1(qIdx, optIdx) {
+            if (examSubmitted) return;
+            examAnswersP1[qIdx] = optIdx;
+        }
+
+        function selectP2(qIdx, subIdx, val) {
+            if (examSubmitted) return;
+            examAnswersP2[`${qIdx}_${subIdx}`] = val;
+
+            const btnTrue = document.getElementById(`btn-p2-${qIdx}-${subIdx}-true`);
+            const btnFalse = document.getElementById(`btn-p2-${qIdx}-${subIdx}-false`);
+
+            if (val === true) {
+                btnTrue.className = "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white border border-emerald-600 shadow-xs";
+                btnFalse.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300";
+            } else {
+                btnFalse.className = "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 text-white border border-rose-600 shadow-xs";
+                btnTrue.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300";
+            }
+        }
+
+        function submitExam(isAuto = false) {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            clearInterval(timerInterval);
+
+            // 1. Chấm Phần I: 24 câu * 0.25đ = 6.0đ
+            let p1Correct = 0;
+            const part1Questions = getActivePart1Questions();
+            part1Questions.forEach((item, idx) => {
+                const chosen = examAnswersP1[idx];
+                const isRight = chosen === item.ans;
+                if (isRight) p1Correct++;
+                else document.getElementById(`p1-card-${idx}`).dataset.wrong = "true";
+
+                item.options.forEach((_, optIdx) => {
+                    const el = document.getElementById(`p1-${idx}-opt-${optIdx}`);
+                    el.querySelector('input').disabled = true;
+                    if (optIdx === item.ans) {
+                        el.classList.add('!bg-emerald-50', 'dark:!bg-emerald-950/60', '!border-emerald-500', 'text-emerald-900', 'dark:text-emerald-200', 'font-bold');
+                    } else if (optIdx === chosen && !isRight) {
+                        el.classList.add('!bg-rose-50', 'dark:!bg-rose-950/60', '!border-rose-500', 'text-rose-900', 'dark:text-rose-200');
+                    }
+                });
+                document.getElementById(`p1-exp-${idx}`).classList.remove('hidden');
+            });
+            const score1 = p1Correct * 0.25;
+
+            // 2. Chấm Phần II: 4 câu * tối đa 1.0đ = 4.0đ (Thang chuẩn BGD: 0.1 - 0.25 - 0.5 - 1.0)
+            let score2 = 0;
+            let totalSubCorrect = 0;
+            const bgdScale = [0, 0.1, 0.25, 0.5, 1.0];
+            const part2Questions = getActivePart2Questions();
+
+            part2Questions.forEach((qObj, qIdx) => {
+                let subCorrect = 0;
+                qObj.items.forEach((sub, subIdx) => {
+                    const chosen = examAnswersP2[`${qIdx}_${subIdx}`];
+                    const isSubRight = chosen === sub.ans;
+                    if (isSubRight) {
+                        subCorrect++;
+                        totalSubCorrect++;
+                    }
+                    const subRow = document.getElementById(`p2-${qIdx}-sub-${subIdx}`);
+                    if (isSubRight) {
+                        subRow.classList.add('!border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+                    } else {
+                        subRow.classList.add('!border-rose-500', 'bg-rose-50/40', 'dark:bg-rose-950/20');
+                    }
+                    document.getElementById(`p2-exp-${qIdx}-${subIdx}`).classList.remove('hidden');
+                });
+                if (subCorrect < 4) {
+                    document.getElementById(`p2-card-${qIdx}`).dataset.wrong = "true";
+                }
+                score2 += bgdScale[subCorrect];
+            });
+
+            const totalScore = score1 + score2;
+            document.getElementById('total-exam-score').textContent = totalScore.toFixed(2);
+            document.getElementById('score-part1').textContent = `${score1.toFixed(2)} / 6.00 đ`;
+            document.getElementById('detail-part1').textContent = `Đúng ${p1Correct}/24 câu (0,25 điểm/câu)`;
+            document.getElementById('score-part2').textContent = `${score2.toFixed(2)} / 4.00 đ`;
+            document.getElementById('detail-part2').textContent = `Đúng ${totalSubCorrect}/16 ý (Thang bậc thang chuẩn BGD)`;
+
+            document.getElementById('exam-grade-msg').textContent = 
+                totalScore >= 8.75 ? "Xuất sắc! Mức điểm của bạn hoàn toàn đủ sức cạnh tranh vào các ngành Công nghệ thông tin hàng đầu." :
+                totalScore >= 7.0 ? "Khá tốt! Hãy xem kỹ các ý bị mất điểm ở Phần II để tối ưu điểm số." :
+                "Bạn nên ôn lại các bảng phân tích lỗi SQL, Mạng thực tế và thuật toán ở mục Lý thuyết nhé!";
+
+            document.getElementById('exam-result-card').classList.remove('hidden');
+            document.getElementById('btn-submit-exam-top').classList.add('hidden');
+            document.getElementById('exam-bottom-submit').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (isAuto) showToast("Hết 50 phút làm bài! Hệ thống đã tự động chấm điểm.");
+        }
+
+        function toggleWrongOnly() {
+            showWrongOnly = !showWrongOnly;
+            const btn = document.getElementById('btn-filter-wrong');
+            document.querySelectorAll('.exam-item-card').forEach(card => {
+                if (showWrongOnly) {
+                    if (card.dataset.wrong !== "true") card.classList.add('hidden');
+                } else {
+                    card.classList.remove('hidden');
+                }
+            });
+            btn.innerHTML = showWrongOnly 
+                ? '<i class="fa-solid fa-eye mr-1.5"></i> Hiển thị toàn bộ 28 câu'
+                : '<i class="fa-solid fa-filter mr-1.5"></i> Chỉ xem câu chưa trọn điểm';
+        }
+
+        function resetExam() {
+            examAnswersP1 = {};
+            examAnswersP2 = {};
+            examSubmitted = false;
+            showWrongOnly = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timeLeftSeconds = 50 * 60;
+            document.getElementById('exam-timer').textContent = "50:00";
+            document.getElementById('exam-result-card').classList.add('hidden');
+            document.getElementById('btn-submit-exam-top').classList.remove('hidden');
+            document.getElementById('exam-bottom-submit').classList.remove('hidden');
+            renderExam();
+            startExamTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Đã tạo lại đề thi mới! Đồng hồ 50 phút bắt đầu.");
+        }
+
+        // =========================================================================
+        // 7. THEME, MOBILE MENU & TOAST
+        // =========================================================================
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('th12_pro_theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('th12_pro_theme', 'dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        });
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
